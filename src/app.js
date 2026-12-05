@@ -72,9 +72,6 @@ return `<section class="c"><h3>Audio lecture</h3><p>Press play on a lecture. It 
 function render(){A.className="wrap t-"+tab;
 const diag=()=>{const t=[["mech","Mechanisms"],["sev","Severity"],["types","Types"],["plans","Plans A/B/C"],["calc","Fluid calculator"]];return `<div class="seg">${t.map(x=>`<button class="${dg==x[0]?"a":""}" data-a="dg" data-v="${x[0]}">${x[1]}</button>`).join("")}</div>`+({mech,sev,types,plans,calc})[dg]()};
 A.innerHTML=({home,journey,learn,diag,path,cards,quiz,audio})[tab]();document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("a",b.dataset.v===tab));upd()}
-/* Phones: label each cell with its column heading so CSS can stack rows as cards instead of scrolling wide tables. */
-function labelTables(root){(root||document).querySelectorAll("table").forEach(t=>{const rows=[...t.rows];if(!rows.length)return;rows[0].classList.add("hd");const hd=[...rows[0].cells].map(c=>c.textContent.trim());rows.slice(1).forEach(r=>[...r.cells].forEach((c,i)=>{if(hd[i])c.setAttribute("data-l",hd[i])}))})}
-new MutationObserver(()=>labelTables(A)).observe(A,{childList:true,subtree:true});
 
 const H={ap(v){const au=document.getElementById("au"),k=+v;if(au.dataset.k!==String(k)){au.dataset.k=String(k);au.src=[AUD.d,AUD.g][k];document.getElementById("mpt").textContent=["Dehydration lecture","Diarrhea lecture"][k]}au.play().catch(()=>{})},tab(v){tab=v;scrollTo(0,0)},dg(v){dg=v},mi(v){mi=+v},sv(v){sv=+v},dt(v){dt=+v},pl(v){pl=+v},
 cwm(){cw=Math.max(1,cw-1)},cwp(){cw=Math.min(60,cw+1)},cwv(v){cw=+v},cs(v){cs=+v},cdr(v){cdr=+v},cna(v){cna=+v},cbd(v){cbd=+v},
