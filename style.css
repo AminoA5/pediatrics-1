@@ -392,3 +392,15 @@ table{min-width:0;width:100%}
   .tb td:first-child,.tb th:first-child{padding-left:6px}
 }
 @media(max-width:360px){.tb table{font-size:10.5px}.tb td,.tb th{padding:5px 4px}}
+/* Desktop / tablet: balanced, evenly spaced tables that fill their box. */
+@media(min-width:700px){
+  .tb{overflow:hidden}
+  .tb table{table-layout:fixed;width:100%;font-size:15px;line-height:1.45}
+  .tb th:first-child,.tb td:first-child{width:21%}
+  .tb td,.tb th{padding:13px 18px;vertical-align:middle;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+  .tb th{font-size:12.5px;letter-spacing:.07em;padding-top:14px;padding-bottom:14px}
+  .tb td+td,.tb th+th{border-left:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+  .tb tr:nth-child(even) td:not(.hl){background:color-mix(in srgb,var(--soft) 55%,var(--card))}
+  .tb td:first-child{font-weight:700}
+  .tb td.hl,.tb th.hl{border-left-color:transparent;border-right-color:transparent}
+}
