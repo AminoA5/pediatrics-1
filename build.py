@@ -24,9 +24,10 @@ for L in lectures:
     open(os.path.join(HERE, L["file"]), "w", encoding="utf8").write(t)
 
 cards = "".join(
-    f'<a class="c lec lc" href="{html.escape(L["file"])}"><div><div class="lbl">{html.escape(L["n"])}</div>'
-    f'<h3>{html.escape(L["t"])}</h3><p>{html.escape(L["d"])}</p></div><span class="btn p">Open lecture</span></a>'
-    for L in lectures)
+    f'<a class="c lec lc" href="{html.escape(L["file"])}"><div class="lec-top"><div class="num">{i+1:02d}</div>'
+    f'<div class="lbl" style="color:#fff">{html.escape(L["n"])}</div></div><div class="lec-body">'
+    f'<h3>{html.escape(L["t"])}</h3><p>{html.escape(L["d"])}</p><span class="btn p">Open lecture →</span></div></a>'
+    for i, L in enumerate(lectures))
 lib = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,11 +36,11 @@ lib = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.lc{{text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}}.lc:hover{{border-color:var(--acc);box-shadow:var(--sh-up)}}.lc .btn{{pointer-events:none}}.wrap .eyebrow{{margin-bottom:6px}}.back{{display:inline-block;margin-bottom:10px;color:#e2b762;font:600 14px var(--sans);text-decoration:none}}.back:hover{{text-decoration:underline}}</style>
+<style>.lc{{text-decoration:none;color:inherit}}.lc .btn{{pointer-events:none}}</style>
 </head>
-<body>
+<body class="lib">
 <header class="hero">
   <div class="hero-in">
     <div class="eyebrow">Pediatrics 1 · Study portal</div>
@@ -51,7 +52,7 @@ lib = f'''<!DOCTYPE html>
 <main class="wrap">
   <div class="eyebrow">Lectures</div>
   <h3>Choose a lecture</h3>
-  {cards}
+  <div class="lib-grid">{cards}</div>
   <p class="lbl">More lectures will be added here as they are uploaded.</p>
 </main>
 <footer class="ft"><span class="by">Made by Amino</span></footer>
