@@ -372,3 +372,17 @@ th{color:var(--on-light)}
 /* Mobile fix: keep the grid item from growing to its widest child (tables, selectors), which made the page wider than the screen. */
 body>main{width:100%;min-width:0}
 .seg,.chips{max-width:100%}
+/* Tables: no layout jumps when a section with a table is opened. */
+.lg,.wrap .lg{display:block}
+.lg>.ac{margin-bottom:16px}
+.c.ac:hover,.c.ac:hover::before{transform:none;box-shadow:var(--sh)}
+@media(hover:none){.c:hover{transform:none;box-shadow:var(--sh)}}
+.bd .tb{width:100%;max-width:100%}
+.bd table{min-width:0;table-layout:auto}
+.bd td,.bd th{overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media(max-width:699px){
+  .bd{padding:6px 12px 14px}
+  .bd td,.bd th{padding:8px 9px;font-size:13px}
+  .bd th{font-size:11px;letter-spacing:0}
+  .bd .tb{-webkit-overflow-scrolling:touch}
+}
