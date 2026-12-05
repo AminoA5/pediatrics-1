@@ -404,3 +404,13 @@ table{min-width:0;width:100%}
   .tb td:first-child{font-weight:700}
   .tb td.hl,.tb th.hl{border-left-color:transparent;border-right-color:transparent}
 }
+/* Desktop/tablet sidebar: the rail runs the full height of the page (no gap above the footer/player); the menu itself stays pinned. */
+@media(min-width:900px){
+  body:not(.lib)>nav{position:static;height:auto;align-self:stretch;overflow:visible;background:var(--card);border-right:3px solid var(--ink)}
+  body:not(.lib)>nav .t{position:sticky;top:0;max-height:100vh;overflow-y:auto}
+}
+@media(min-width:900px){
+  body:not(.lib){padding-bottom:0}
+  body:not(.lib)>.ft{grid-column:2;grid-row:3;padding-bottom:110px}
+  body:not(.lib)>nav{grid-row:2/span 2}
+}
