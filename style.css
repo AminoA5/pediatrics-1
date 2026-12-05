@@ -369,3 +369,6 @@ th{color:var(--on-light)}
 :root[data-theme="dark"] .opt.no{background:#ffb3a6;border-color:#ffb3a6}
 .opt.ok,.opt.no{color:var(--ink)}
 :root[data-theme="dark"] .opt.ok,:root[data-theme="dark"] .opt.no{color:#14131f}
+/* Mobile fix: keep the grid item from growing to its widest child (tables, selectors), which made the page wider than the screen. */
+body>main{width:100%;min-width:0}
+.seg,.chips{max-width:100%}
