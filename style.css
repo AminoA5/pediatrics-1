@@ -386,3 +386,18 @@ body>main{width:100%;min-width:0}
   .bd th{font-size:11px;letter-spacing:0}
   .bd .tb{-webkit-overflow-scrolling:touch}
 }
+/* Phones: tables become stacked cards (no sideways scrolling, nothing to resize). */
+@media(max-width:699px){
+  .tb{overflow:visible;border:0;background:transparent;border-radius:0}
+  .tb table,.tb tbody{display:block;min-width:0;width:100%}
+  .tb tr.hd{display:none}
+  .tb tr{display:block;margin:0 0 12px;border:3px solid var(--ink);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+  .tb tr:last-child{margin-bottom:4px}
+  .tb td{display:block;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:8px 12px;font-size:14px;overflow-wrap:break-word}
+  .tb td:last-child{border-bottom:0}
+  .tb td[data-l]::before{content:attr(data-l);display:block;font:800 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+  .tb td:first-child{background:var(--sun);color:var(--on-light);font-weight:800;font-size:15px}
+  .tb td:first-child::before{display:none}
+  .tb td.hl,.tb tr .hl{background:var(--sun)}
+  .bd{padding:6px 12px 14px}
+}
