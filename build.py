@@ -5,6 +5,12 @@ lectures = json.load(open(os.path.join(HERE, "src/lectures.json"), encoding="utf
 tpl = S("src/lecture-template.html")
 app = S("src/app.js")
 head_css = '<link rel="stylesheet" href="style.css">'
+GC = json.load(open(os.path.join(HERE, "src/analytics.json"), encoding="utf8")).get("goatcounter", "").strip()
+# Visitor counting (GoatCounter). Runs only on the public site, never in the Claude viewer or a local copy.
+counter = ("" if not GC else
+    '<script>if(/\\.github\\.io$/.test(location.hostname)){var g=document.createElement("script");'
+    f'g.async=1;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://{GC}.goatcounter.com/count";'
+    'document.head.appendChild(g)}</script>\n')
 
 def page_head(title):
     return tpl.split("<body>")[0].replace("<title>Pediatrics 1</title>", f"<title>{html.escape(title)}</title>")
@@ -22,6 +28,7 @@ for L in lectures:
     t = t.replace("<p>One section per lecture, with guided sections, diagrams, calculators, flashcards, a quiz and audio.</p>",
                   f"<p>{html.escape(L['d'])}</p>")
     t = t.replace('<span class="by">Made by Amino</span>', '<span class="by">Pediatrics 1 · Made by Amino</span>')
+    t = t.replace("</body>", counter + "</body>")
     open(os.path.join(HERE, L["file"]), "w", encoding="utf8").write(t)
 
 cards = "".join(
@@ -29,7 +36,7 @@ cards = "".join(
     f'<div class="lbl" style="color:#fff">{html.escape(L["n"])}</div></div><div class="lec-body">'
     f'<h3>{html.escape(L["t"])}</h3><p>{html.escape(L["d"])}</p><span class="btn p">Open lecture →</span></div></a>'
     for i, L in enumerate(lectures))
-dls = "".join(f'<a class="btn p wbdl" href="pdf/{html.escape(L["id"])}.pdf" download>{html.escape(L["t"])} (PDF) ↓</a>' for L in lectures)
+dls = "".join(f'<a class="btn p wbdl" href="pdf/{html.escape(L["id"])}.pdf" data-goatcounter-click="pdf-{html.escape(L["id"])}" download>{html.escape(L["t"])} (PDF) ↓</a>' for L in lectures)
 lib = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,7 +76,7 @@ lib = f'''<!DOCTYPE html>
   </script>
 </main>
 <footer class="ft"><span class="by">Made by Amino</span></footer>
-</body>
+{counter}</body>
 </html>
 '''
 open(os.path.join(HERE, "index.html"), "w", encoding="utf8").write(lib)
