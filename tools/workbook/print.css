@@ -139,3 +139,11 @@ tr:last-child td{border-bottom:0}
 
 .opener .art{position:absolute;z-index:1;left:20mm;bottom:26mm;width:170mm;height:auto}
 .opener .cv-in{padding-top:30mm}
+/* cleaner page breaks: each fragment of a split card is closed with its own border, padding and shadow */
+.c,.tb,.nb,.step,.qi{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+li,p,tr,.kid,.dr{break-inside:avoid}
+p,li{orphans:3;widows:3}
+h3,h4,.sh,.nl{break-after:avoid}
+.sec .bd{padding-bottom:4mm}
+.keep,.jy,.calc,.work,.res,.ax{break-inside:avoid}
+.sec.long>.sh,.sec.long .bd>:first-child,.sec.long .bd>ul>li:first-child,.sec.long .bd>ul>li:nth-child(2){break-after:avoid}

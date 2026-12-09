@@ -130,7 +130,7 @@ def build(i, L):
     # learn
     body += f'<section class="pg">{H(2, "Learn", k+"learn")}'
     for j, s in enumerate(D["SEC"]):
-        body += f'<div class="c sec"><div class="sh"><span class="n">{j+1}</span><span class="st">{mk("H3", k+s["id"])}{s["t"]}</span>{reg(k+s["id"], str(j+1)+". "+s["t"])}{check(k+"done"+s["id"])}<span class="sd">Studied</span></div><div class="bd">{s["h"]}</div></div>'
+        body += f'<div class="c sec{" keep" if len(s["h"]) < 2600 else " long"}"><div class="sh"><span class="n">{j+1}</span><span class="st">{mk("H3", k+s["id"])}{s["t"]}</span>{reg(k+s["id"], str(j+1)+". "+s["t"])}{check(k+"done"+s["id"])}<span class="sd">Studied</span></div><div class="bd">{s["h"]}</div></div>'
         body += field(k + s["id"], lines=5)
     body += "</section>"
     # diagrams
