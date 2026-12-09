@@ -414,3 +414,6 @@ table{min-width:0;width:100%}
   body:not(.lib)>.ft{grid-column:2;grid-row:3;padding-bottom:110px}
   body:not(.lib)>nav{grid-row:2/span 2}
 }
+/* doctor-emphasis tag */
+.dr{display:inline-block;vertical-align:1px;margin-right:4px;padding:1px 7px;border-radius:999px;background:var(--gold-soft);color:var(--ink);font:700 10.5px/1.6 var(--sans);letter-spacing:.03em;text-transform:none;white-space:nowrap}
+.bd h4 .dr{font-size:10px}

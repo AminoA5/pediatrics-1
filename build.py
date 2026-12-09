@@ -13,7 +13,8 @@ for L in lectures:
     data = S("src/" + L["src"])
     t = tpl
     t = t.replace('<script src="data.js"></script>', "<script>\n" + data + "\n</script>")
-    t = t.replace('<script src="app.js"></script>', "<script>\n" + app + "\n</script>")
+    ext = S("src/" + L.get("ext", L["id"] + ".ext.js"))
+    t = t.replace('<script src="app.js"></script>', "<script>\n" + ext + "\n</script>\n<script>\n" + app + "\n</script>")
     t = t.replace("<title>Pediatrics 1</title>", f"<title>{html.escape(L['t'])} · Pediatrics 1</title>")
     t = t.replace('<div class="eyebrow">Pediatrics 1 · Study portal</div>',
                   f'<a class="back" href="index.html">← All lectures</a><div class="eyebrow">{html.escape(L["n"])} · Pediatrics 1</div>')

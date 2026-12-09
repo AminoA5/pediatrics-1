@@ -1,3 +1,18 @@
 [
-  {"id":"gastroenteritis","file":"gastroenteritis.html","n":"Lectures 25–26","t":"Gastroenteritis & Dehydration","d":"Causes and mechanisms of diarrhea, assessing dehydration, ORS and IV fluid plans.","src":"gastroenteritis.js"}
+ {
+  "id": "gastroenteritis",
+  "file": "gastroenteritis.html",
+  "n": "Lectures 25–26",
+  "t": "Gastroenteritis & Dehydration",
+  "d": "Causes and mechanisms of diarrhea, assessing dehydration, ORS and IV fluid plans.",
+  "src": "gastroenteritis.js"
+ },
+ {
+  "id": "short-stature-hypothyroidism",
+  "file": "short-stature-hypothyroidism.html",
+  "n": "Lectures 30–31",
+  "t": "Short Stature & Congenital Hypothyroidism",
+  "d": "Measuring growth, familial vs constitutional delay, GH deficiency; thyroid physiology, newborn TSH screening and L-thyroxine.",
+  "src": "short-stature-hypothyroidism.js"
+ }
 ]
