@@ -4,387 +4,371 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beta-Thalassemia Presentation — Script Trainer</title>
-<meta name="claude:search" content="A practice tool for memorizing a two-speaker slide presentation script on beta-thalassemia treatments. Switch between a slide map with memory hooks, full reading, fill-in-the-blank drills, first-letter prompts, role-hiding rehearsal, cue cards and a key-numbers quiz. Looks like a clean flashcard and study app.">
+<meta name="claude:search" content="A playful, colorful study game for memorizing a two-speaker slide presentation script on beta-thalassemia treatments. Modes include a slide map with memory hooks, reading, fill-in-the-blank, first-letter prompts, hidden-line rehearsal, cue cards, a key-numbers quiz and a who-said-it game with streaks and confetti. Looks like a sticker-style flashcard app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f6f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#e4e2d9;
-  --A:#1d4ed8;--Abg:#e8efff;--L:#be185d;--Lbg:#fdeaf2;--acc:#1d1d1b;--accink:#fff;--ok:#157a3d;--bad:#b42318;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#161614;--card:#1f1f1c;--ink:#efede6;--mute:#a09e94;--line:#34332e;
-  --A:#8ab0ff;--Abg:#1b2540;--L:#ff8fbd;--Lbg:#3a1a29;--acc:#efede6;--accink:#161614;--ok:#5fd18b;--bad:#ff8a7e}
+  --ink:#231942;--cream:#fff7e6;--A:#5bc0ff;--Adk:#0b5fa5;--L:#ff8ac4;--Ldk:#b0155f;
+  --yel:#ffd23f;--grn:#3ddc97;--red:#ff5d5d;--vio:#8e6bff;--card:#fffdf8;
+  --sh:4px 4px 0 var(--ink);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:20px 16px 8px;max-width:860px;margin:0 auto}
-h1{font-size:20px;margin:0 0 2px}
-header p{margin:0;color:var(--mute);font-size:14px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
-.bar-in{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tabs button,.seg button,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer}
-.tabs button.on,.seg button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
-.seg{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
-.seg button{padding:4px 10px;font-size:13px}
-select{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-.btn.sm{font-size:13px;padding:4px 10px}
-main{max-width:860px;margin:0 auto;padding:16px}
-.slide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.slide h2{font-size:15px;margin:0 0 2px;display:flex;gap:8px;align-items:baseline}
-.slide h2 .n{font-size:12px;color:var(--mute);font-weight:500;white-space:nowrap}
-.hook{font-size:13.5px;color:var(--mute);margin:0 0 10px}
-.hook b{color:var(--ink)}
-.line{display:flex;gap:10px;padding:8px 10px;border-radius:10px;margin:4px 0;align-items:flex-start}
-.line.A{background:var(--Abg)}.line.L{background:var(--Lbg)}
-.who{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;width:52px;padding-top:3px}
-.A .who{color:var(--A)}.L .who{color:var(--L)}
+body{margin:0;color:var(--ink);font:17px/1.5 "Fredoka",system-ui,sans-serif;
+  background:var(--cream);background-image:radial-gradient(#f3d9a4 1.5px,transparent 1.5px);background-size:22px 22px}
+header{max-width:900px;margin:0 auto;padding:22px 16px 6px;display:flex;gap:14px;align-items:center}
+.drop{font-size:46px;animation:bob 2s ease-in-out infinite;flex:none}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.05;margin:0;font-weight:700}
+h1 span{background:var(--yel);padding:0 8px;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);display:inline-block;transform:rotate(-1.5deg)}
+header p{margin:6px 0 0;font-size:14px;opacity:.75}
+.bar{position:sticky;top:0;z-index:5;padding:8px 16px 10px;background:linear-gradient(var(--cream) 80%,transparent)}
+.bar-in{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{overflow-x:auto;flex-wrap:nowrap;padding:2px 2px 8px;scrollbar-width:thin}
+.tabs button{flex:none}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.tab,.pill,.btn{border:3px solid var(--ink);background:#fff;border-radius:999px;padding:5px 14px;font-weight:600;font-size:15px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.tab:hover,.pill:hover,.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.tab:active,.pill:active,.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.tab.on{background:var(--vio);color:#fff;transform:rotate(-2deg)}
+.pill.on{background:var(--yel)}
+.pill{padding:2px 12px;font-size:14px}
+.seg{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px}
+select{font:inherit;font-size:15px;font-weight:500;border:3px solid var(--ink);border-radius:14px;padding:4px 10px;background:#fff;box-shadow:3px 3px 0 var(--ink);max-width:100%;color:var(--ink)}
+.btn.main{background:var(--grn)}
+.btn.good{background:var(--grn)}.btn.again{background:var(--yel)}.btn.sm{font-size:14px;padding:2px 12px}
+main{max-width:900px;margin:0 auto;padding:10px 16px 60px}
+.note{background:#fff;border:3px dashed var(--ink);border-radius:16px;padding:8px 14px;font-size:15px;margin:4px 0 16px}
+.slide{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:14px 16px 12px;margin-bottom:22px;position:relative}
+.slide:nth-child(3n+1){--tint:#e9ddff}.slide:nth-child(3n+2){--tint:#d9f7e8}.slide:nth-child(3n){--tint:#fff0b8}
+.slide h2{margin:-30px 0 8px;font-size:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slide h2 .t{background:var(--tint,#fff);border:3px solid var(--ink);border-radius:14px;padding:1px 12px;box-shadow:3px 3px 0 var(--ink)}
+.slide h2 .n{background:var(--ink);color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:600}
+.hook{background:var(--tint,#fff);border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:15.5px}
+.hook::before{content:"💡 ";}
+.hook b{background:linear-gradient(transparent 55%,rgba(255,210,63,.9) 55%)}
+.line{display:flex;gap:10px;padding:9px 12px;border:2.5px solid var(--ink);border-radius:16px;margin:8px 0;align-items:flex-start}
+.line.A{background:#d6f0ff;margin-right:9%}
+.line.L{background:#ffe0f0;margin-left:9%;flex-direction:row-reverse}
+.line.L .txt{text-align:left}
+.who{flex:none;width:44px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;line-height:1.1}
+.who i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);font-style:normal;font-size:20px;margin:0 auto 2px;background:#fff}
+.A .who i{background:var(--A)}.L .who i{background:var(--L)}
 .txt{flex:1;min-width:0}
-.k{font-weight:650}
-.say{flex:none;border:0;background:transparent;cursor:pointer;font-size:15px;opacity:.55;padding:0 2px}
-.say:hover{opacity:1}
-.bl{font:inherit;display:inline-block;border:0;border-bottom:2px solid var(--mute);background:rgba(128,128,128,.14);color:inherit;padding:0 3px;margin:0 1px;border-radius:4px 4px 0 0;cursor:pointer;vertical-align:baseline;line-height:1.3}
+.k{font-weight:700;background:linear-gradient(transparent 58%,rgba(255,210,63,.85) 58%)}
+.say{flex:none;border:0;background:transparent;font-size:18px;padding:0 2px;opacity:.6}
+.say:hover{opacity:1;transform:scale(1.2)}
+.bl{font:inherit;display:inline-block;border:2px solid var(--ink);background:var(--yel);color:var(--ink);padding:0 4px;margin:1px;border-radius:9px;vertical-align:baseline;line-height:1.25;box-shadow:2px 2px 0 var(--ink)}
 .bl:not(.on) span{visibility:hidden}
-.bl.on{background:transparent;border-bottom-color:var(--ok);font-weight:650}
+.bl.on{background:var(--grn);font-weight:600;animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.2) rotate(-3deg)}}
 .tg{cursor:pointer}
-.tg .full{display:none}
-.tg.on .full{display:inline}.tg.on .abbr{display:none}
-.abbr{letter-spacing:.06em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-word}
-.hid .reveal{display:none}
-.hid .ph{display:inline}
-.ph{display:none;color:var(--mute);font-style:italic}
-.line.mine.on .ph{display:none}
-.line.mine.on .reveal{display:inline}
-.line.mine:not(.on) .reveal{display:none}
-.line.mine:not(.on) .ph{display:inline}
-.line.mine{cursor:pointer;border:1.5px dashed var(--mute)}
-.line.mine.on{border-style:solid;border-color:transparent}
-.hint{margin-left:4px}
-/* map */
-.flow{font-size:13px;color:var(--mute)}
-.chip{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:4px}
-.chip.A{background:var(--Abg);color:var(--A)}.chip.L{background:var(--Lbg);color:var(--L)}
-/* deck */
-.deck{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:260px;display:flex;flex-direction:column;gap:12px}
-.deck .meta{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.deck .cue{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
-.deck .front{font-size:19px;font-weight:600}
-.deck .back{font-size:18px;padding:12px;border-radius:10px;background:var(--bg);display:none}
+.tg .full{display:none}.tg.on .full{display:inline}.tg.on .abbr{display:none}
+.abbr{letter-spacing:.08em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:600;word-break:break-word}
+.line.mine{cursor:pointer;border-style:dashed;background:#fff}
+.line.mine.on{border-style:solid}.line.mine.A.on{background:#d6f0ff}.line.mine.L.on{background:#ffe0f0}
+.ph{color:#6b5b95;font-style:italic}
+.line.mine.on .ph,.line.mine:not(.on) .reveal{display:none}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:0 10px;border-radius:999px;border:2.5px solid var(--ink);margin-right:4px}
+.chip.A{background:var(--A)}.chip.L{background:var(--L)}
+.flow{font-size:14px}
+.deck{background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:18px;min-height:300px;display:flex;flex-direction:column;gap:12px;transform:rotate(-.6deg)}
+.deck .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.tag{background:var(--vio);color:#fff;border-radius:999px;padding:0 12px}
+.stat{background:var(--yel);border:2.5px solid var(--ink);border-radius:999px;padding:0 12px}
+.deck .cue{border:2.5px dashed var(--ink);border-radius:14px;padding:8px 12px;background:#fff;font-size:15px}
+.deck .front{font-size:22px;font-weight:600;line-height:1.25}
+.deck .back{font-size:19px;padding:12px;border:3px solid var(--ink);border-radius:16px;background:#d9f7e8;display:none;animation:pop .3s}
 .deck.shown .back{display:block}
-.deck .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.btn.main{background:var(--acc);color:var(--accink);border-color:var(--acc)}
-.btn.good{border-color:var(--ok);color:var(--ok)}.btn.again{border-color:var(--bad);color:var(--bad)}
-.done{text-align:center;padding:30px 10px}
-.note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.deck .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.deck.big .acts .btn{flex:1;font-size:19px;padding:10px}
+.done{text-align:center;align-items:center;justify-content:center}
+.big-emoji{font-size:64px}
+.meter{height:18px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--grn) 0 10px,#7af0b9 10px 20px);transition:width .3s}
+.fb{font-weight:700;font-size:19px;min-height:30px}
+.fb.ok{color:#0a8a54}.fb.no{color:#c0262d}
+.conf{position:fixed;pointer-events:none;font-size:26px;z-index:50;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (max-width:560px){.line.A{margin-right:0}.line.L{margin-left:0}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Beta-Thalassemia Presentation — Script Trainer</h1>
-  <p>Work left to right through the tabs: understand → read → blanks → letters → your lines → cue cards → numbers.</p>
+  <div class="drop">🩸</div>
+  <div><h1><span>β-Thal Script Trainer</span></h1><p>Ahmed &amp; Liqaa · work through the tabs, left to right. Earn streaks, make confetti.</p></div>
 </header>
 <div class="bar"><div class="bar-in">
   <div class="row tabs" id="tabs"></div>
   <div class="row">
-    <div class="seg" id="roleSeg">I am:</div>
+    <div class="seg" id="roleSeg"></div>
     <select id="slideSel" aria-label="Slide"></select>
-    <div class="seg" id="lvlSeg" style="display:none">Blanks:</div>
-    <button class="btn sm" id="revAll" style="display:none">Reveal all</button>
-    <button class="btn sm" id="hideAll" style="display:none">Hide all</button>
+    <div class="seg" id="lvlSeg"></div>
+    <button class="pill" id="revAll">👀 Reveal all</button>
+    <button class="pill" id="hideAll">🙈 Hide all</button>
   </div>
 </div></div>
 <main id="main"></main>
 
 <script>
 const SL=[
-{t:"Introduction",n:"Slide 1",hook:"<b>Names → title → thank supervisor.</b> Ahmed L4, Liqaa L3 (4 then 3, Ahmed goes first). Liqaa announces the title; Ahmed thanks Dr Eman Taher Hamam.",
+{t:"Introduction",n:"Slide 1",e:"👋",hook:"<b>Names → title → thank the supervisor.</b> Ahmed is Level 4 and goes first; Liqaa is Level 3. Supervisor: Dr Eman Taher Hamam.",
 L:[
-["A","Good morning, everyone."],
-["A","I’m {{Ahmed Amin Ahmed}}, a {{Level 4}} medical student at {{Delta University}} for Science and Technology."],
-["L","And I’m {{Liqaa Mostafa Yousife}}, a {{Level 3}} medical student at the same university."],
-["L","Today, we are presenting our research entitled: {{Beyond Conventional Treatment of Beta-Thalassemia}}: {{Stem Cell Therapy}}, {{Genome Editing}}, and {{Nanomedicine}}."],
-["A","First, we would like to express our sincere gratitude to our supervisor, {{Dr Eman Taher Hamam}}, for her valuable guidance and continuous support throughout this work."],
-["A","Let’s begin by understanding the disease itself."]]},
-{t:"Understanding β-Thalassemia",n:"Slide 2",hook:"<b>One gene → two problems.</b> HBB → chain imbalance → anemia (Ahmed). Then transfusions + gut iron → organ damage: heart, liver, endocrine (Liqaa). Ends: “anemia + iron toxicity”.",
+["A","Good morning, everyone. I’m {{Ahmed Amin Ahmed}}, a {{Level 4}} medical student at {{Delta University}}."],
+["L","And I’m {{Liqaa Mostafa Yousife}}, a {{Level 3}} medical student."],
+["L","Today, we will present our research: {{Beyond Conventional Treatment of β-Thalassemia}}: {{Stem Cell Therapy}}, {{Genome Editing}}, and {{Nanomedicine}}."],
+["L","We would also like to thank our supervisor, {{Dr Eman Taher Hamam}}, for her valuable guidance and support."]]},
+{t:"Understanding the Disease",n:"Slide 2",e:"🧬",hook:"<b>Two faces: anemia first, then iron toxicity.</b> HBB → less beta-globin → chain imbalance → ineffective erythropoiesis → anemia. Then transfusions + iron absorption → iron overload → heart, liver, endocrine.",
 L:[
-["A","Beta-thalassemia is caused by genetic variants in the {{HBB gene}}, which reduce or completely prevent {{beta-globin}} production."],
-["A","This creates an {{imbalance between alpha and beta chains}}, damaging developing red blood cells and leading to {{ineffective erythropoiesis}} and {{chronic anemia}}."],
-["L","But anemia is only part of the problem."],
-["L","Patients require repeated {{blood transfusions}}, while increased {{intestinal iron absorption}} adds to iron accumulation."],
-["L","Over time, this {{iron overload}} damages vital organs, particularly the {{heart, liver, and endocrine system}}."],
-["L","So, we have two interconnected problems: {{chronic anemia}} and {{progressive iron toxicity}}."]]},
-{t:"Conventional Care and Its Limits",n:"Slide 3",hook:"<b>Transfuse + chelate = survive, not cure.</b> Every 2–5 weeks, lifelong chelation. Gap: the genetic defect is untouched → need transfusion independence.",
+["A","Beta-thalassemia results from {{HBB gene variants}} that reduce {{beta-globin}} production, causing {{chain imbalance}}, {{ineffective erythropoiesis}}, and {{chronic anemia}}."],
+["L","The anemia then drives {{lifelong transfusion}}, and transfusion brings a second problem. Repeated transfusions, plus increased {{iron absorption}}, lead to {{iron overload}}. Over time that iron damages the {{heart, the liver and the endocrine organs}}. So the disease has two faces: {{anemia first, then iron toxicity}}."]]},
+{t:"Conventional Treatment",n:"Slide 3",e:"💉",hook:"<b>Works, but heavy.</b> Transfusions + lifelong chelation. Burden on patients, families, health systems. Need: durable transfusion independence via 3 routes: transplant, gene editing, nano.",
 L:[
-["A","Conventional treatment mainly depends on regular {{blood transfusions every two to five weeks}}, combined with {{lifelong iron chelation therapy}}."],
-["L","Although this approach improves survival, it does {{not correct the underlying genetic defect}}."],
-["L","Patients still face frequent hospital visits, treatment-related complications, and a significant lifelong burden."],
-["L","This creates the need for more durable treatments that can achieve {{transfusion independence}}."]]},
-{t:"Objective and Methodology",n:"Slides 4–5",hook:"<b>Three directions: S-G-N</b> = <b>S</b>tem cells, <b>G</b>ene therapies, <b>N</b>anomedicine. Method: narrative review, PubMed + Google Scholar, 4 study types, no meta-analysis (studies too different).",
+["A","Current management relies mainly on regular {{blood transfusions}} and {{lifelong iron chelation therapy}}."],
+["L","This works, but it is heavy. Patients face frequent transfusion visits, and complications persist despite good care. The lifelong burden falls on {{patients, families and health systems}}. So the need is clear: {{durable transfusion independence}}, through {{transplantation, gene editing and nanomedicine}}."]]},
+{t:"Objective and Methodology",n:"Slides 4–5",e:"🔍",hook:"<b>Three approaches (S-G-N):</b> Stem cells, Gene therapies, Nano. Method: structured narrative review, PubMed + Google Scholar, 4 study types. Narrative synthesis because the studies differed.",
 L:[
-["A","Our objective was to critically evaluate and compare three major therapeutic directions: {{stem cell transplantation}}, {{gene-based therapies}}, and emerging {{nanomedicine}}."],
-["L","We conducted a {{structured narrative review}} using {{PubMed}} and {{Google Scholar}}."],
-["L","We included {{clinical trials, registry studies, observational research, and preclinical studies}}."],
-["L","Because these studies differed in design, populations, and outcome definitions, we used {{narrative synthesis}} rather than {{meta-analysis}}."]]},
-{t:"Stem Cell Transplantation (HSCT)",n:"Slides 6–7",hook:"<b>Numbers go down the ladder 88 → 81 → 92.3.</b> EBMT 1,493 pts: 2-yr OS 88%, EFS 81%. Turkish study 5-yr OS 92.3%. Then Liqaa: GVHD first, then graft failure, infections, conditioning toxicity, fertility.",
+["A","Our objective was to critically compare three approaches: {{stem cell transplantation}}, {{gene-based therapies}}, and {{nanomedicine}}."],
+["L","We conducted a {{structured narrative review}} using {{PubMed}} and {{Google Scholar}}, including {{clinical, observational, registry, and preclinical}} studies."],
+["L","We used {{narrative synthesis}} because the included studies differed in {{design and outcomes}}."]]},
+{t:"Stem Cell Transplantation",n:"Slides 6–7",e:"🦴",hook:"<b>Ladder: 1,493 → 88% → 81%.</b> Registry size, overall survival, event-free survival. Liqaa: risks = GVHD, graft failure, infections, conditioning toxicity (GGIC), plus donor availability.",
 L:[
-["A","Hematopoietic stem cell transplantation, or {{HSCT}}, is an established potentially curative treatment."],
-["A","In the {{EBMT}} registry, involving {{1,493}} patients, two-year overall survival reached {{88%}}, while event-free survival was {{81%}}."],
-["A","A {{Turkish}} multicenter study also reported five-year overall survival of {{92.3%}}."],
-["L","However, transplantation has important limitations."],
-["L","The major concern is {{graft-versus-host disease}}, or {{GVHD}}, where donor immune cells attack the recipient’s tissues."],
-["L","Other complications include {{graft failure, infections, conditioning toxicity}}, and possible {{fertility problems}}."],
-["L","Therefore, {{donor availability}} and {{treatment-related toxicity}} remain major barriers."]]},
-{t:"Gene Addition: Beti-cel",n:"Slide 8",hook:"<b>Beti = Beta gene ADDED.</b> Ahmed explains how; Liqaa gives 20/22 → 37/41 (5.9 yrs) → “overlapping patients” → limits (conditioning, manufacturing, cost).",
+["A","Allogeneic hematopoietic stem cell transplantation, or {{HSCT}}, is an {{established potentially curative}} treatment."],
+["A","In the {{EBMT}} registry of {{1,493}} patients, two-year overall survival reached {{88%}}, with an event-free survival of {{81%}}."],
+["L","However, transplantation carries risks, particularly {{graft-versus-host disease, graft failure, infections, and conditioning toxicity}}."],
+["L","{{Donor availability}} also remains an important limitation."]]},
+{t:"Gene Addition: Beti-cel",n:"Slide 8",e:"➕",hook:"<b>Beti = Beta gene ADDED</b> by a lentiviral vector into your own stem cells. 37 out of 41. Catch: conditioning, specialist facilities, money (C-S-M).",
 L:[
-["A","One important advance is {{betibeglogene autotemcel}}, known as {{beti-cel}}."],
-["A","It uses the patient’s own stem cells, modifies them with a {{functional beta-globin gene}}, and then returns them after conditioning."],
-["L","In the phase III {{HGB-207}} study, {{20 out of 22}} evaluable patients achieved transfusion independence."],
-["L","Long-term phase III follow-up reported {{37 out of 41}} patients achieving this outcome, with a median follow-up of {{5.9 years}}."],
-["L","However, these reports include {{overlapping patients}}, so they should not be considered independent results."],
-["L","The main limitations are {{intensive conditioning, specialist manufacturing, and high cost}}."]]},
-{t:"CRISPR-Cas9: Exa-cel",n:"Slide 9",hook:"<b>Exa = EDIT, not add.</b> Cas9 cuts the BCL11A enhancer → more fetal Hb. 32/35, ≥12 consecutive months. Caveat: myeloablative conditioning + long-term safety monitoring.",
+["A","Beti-cel uses the patient’s {{own stem cells}}, introducing a {{functional beta-globin gene}} through a {{lentiviral vector}}."],
+["L","In long-term phase III follow-up, {{37 out of 41}} patients achieved transfusion independence."],
+["L","However, the treatment requires {{intensive conditioning, specialist facilities, and substantial financial resources}}."]]},
+{t:"CRISPR-Cas9: Exa-cel",n:"Slide 9",e:"✂️",hook:"<b>Exa = EDIT, not add.</b> Cas9 snips the BCL11A enhancer → more fetal hemoglobin. 32 out of 35, at least 12 consecutive months. “Major clinical advance.”",
 L:[
-["A","Another major development is {{exagamglogene autotemcel}}, or {{exa-cel}}."],
-["A","Instead of adding a new beta-globin gene, {{CRISPR-Cas9}} edits the {{BCL11A enhancer}}, allowing increased {{fetal hemoglobin}} production."],
-["L","In the phase III trial, {{32 out of 35}} evaluable patients achieved at least {{twelve consecutive months}} of transfusion independence."],
-["L","This is a major advance, although patients still require {{myeloablative conditioning}} and {{long-term safety monitoring}}."]]},
-{t:"CRISPR-Cas12a: Reni-cel",n:"Slide 10",hook:"<b>Reni = Cas12a on HBG1/HBG2 promoters.</b> All 9 transfusion-free, BUT small, short follow-up, stopped early → cautious (“S-L-S”: Small, Limited, Stopped).",
+["A","Unlike gene addition, exa-cel uses {{CRISPR-Cas9}} to edit the {{BCL11A enhancer}}, increasing {{fetal hemoglobin}} production."],
+["L","In its phase III study, {{32 out of 35}} evaluable patients achieved at least {{twelve consecutive months}} of transfusion independence."],
+["L","This represents a {{major clinical advance}}."]]},
+{t:"CRISPR-Cas12a: Reni-cel",n:"Slide 10",e:"🧪",hook:"<b>Reni = Cas12a on the HBG1 + HBG2 promoters.</b> All 6 evaluable patients hit the endpoint, BUT small, stopped early, development ended. Needs more research.",
 L:[
-["A","{{Reni-cel}} uses a different editing approach."],
-["A","It targets the {{HBG1 and HBG2 promoters}} using {{CRISPR-Cas12a}} to increase fetal hemoglobin."],
-["L","In the reported study, {{all nine}} treated patients were transfusion-free at their last reported follow-up."],
-["L","However, the study was {{small}}, had {{limited follow-up}}, and was {{stopped early}}."],
-["L","Therefore, these findings should be interpreted {{cautiously}}."]]},
-{t:"Safety Comparison",n:"Slide 11",hook:"<b>Not risk-free.</b> HSCT: GVHD + graft failure. Gene therapy: no donor GVHD, but conditioning toxicity, engraftment, long-term genetic risk. Liqaa closes: long-term surveillance.",
+["A","Reni-cel uses {{CRISPR-Cas12a}} to target the {{HBG1 and HBG2 promoters}}, also increasing fetal hemoglobin."],
+["L","Although all {{six}} evaluable patients achieved the study’s transfusion-independence endpoint, the study was {{small}} and {{stopped early}}. Its {{development has since ended}}, and further research would be needed before considering this approach for clinical use."]]},
+{t:"Safety",n:"Slide 11",e:"🛡️",hook:"<b>Not risk-free.</b> Transplant: GVHD. Gene therapy: intensive conditioning. Hidden risks: insertional mutagenesis (added gene), off-target editing (CRISPR), thin long-term data → keep following up.",
 L:[
-["A","Despite their promising results, these therapies are not risk-free."],
-["A","Transplantation carries risks such as {{GVHD}} and {{graft failure}}."],
-["A","Gene-based therapies avoid donor-related GVHD, but still involve {{conditioning toxicity, engraftment concerns, and potential long-term genetic risks}}."],
-["L","This highlights why {{long-term surveillance}} is essential, especially for patients receiving {{genome-editing therapies}}."]]},
-{t:"Nanomedicine",n:"Slides 12–13",hook:"<b>Four ideas: M-C-L-O</b> = <b>M</b>icroneedles (chelator), <b>C</b>erium nanozyme, <b>L</b>ipid nanoparticles (gene editing), <b>O</b>ral nanoparticles (DMT1 siRNA). Ahmed = first two, Liqaa = last two. Key line: lab/animal only, no clinical efficacy.",
+["A","Despite their success, these therapies are {{not risk-free}}."],
+["A","Transplantation carries {{GVHD}} risks, while gene-based therapies still require {{intensive conditioning}}."],
+["L","Potential risks, such as {{insertional mutagenesis}} and {{off-target editing}}, together with {{limited long-term safety data}}, make {{continuous follow-up}} essential."]]},
+{t:"Nanomedicine",n:"Slides 12–13",e:"🔬",hook:"<b>Ahmed: 3 ideas</b> (nanoparticle chelation, microneedles, nanozymes). <b>Liqaa: 2 ideas</b> (lipid nanoparticles for gene editing, DMT1 silencing). Ending: ALL preclinical, no clinical efficacy.",
 L:[
-["A","Nanomedicine represents a newer and potentially important direction."],
-["A","One application is delivering iron chelators through {{dissolving microneedles}}, potentially allowing more controlled drug delivery."],
-["A","Another is a {{cerium-based nanozyme}} designed to reduce iron accumulation and oxidative stress."],
-["L","Other approaches include {{lipid nanoparticles}} carrying gene-editing components and {{oral nanoparticles}} delivering {{DMT1-targeting siRNA}} to reduce intestinal iron absorption."],
-["L","However, these findings come from {{laboratory and animal studies}}, including experiments using patient-derived cells."],
-["L","None has established {{clinical efficacy}} in patients."],
-["L","This is an important distinction between {{promising research}} and an {{available treatment}}."]]},
-{t:"Comparing the Approaches",n:"Slide 14",hook:"<b>Three evidence stages:</b> HSCT established → beti-cel & exa-cel approved → nanomedicine preclinical. Real challenge: safer, affordable, accessible, long-term follow-up.",
+["A","Nanomedicine offers several emerging approaches, including {{nanoparticle-based iron chelation}}, {{microneedle delivery}}, and {{nanozymes}} targeting iron accumulation and oxidative stress."],
+["L","Other approaches use {{lipid nanoparticles}} for gene editing or {{DMT1 silencing}} to reduce intestinal iron absorption."],
+["L","However, all these findings remain {{preclinical}}, with {{no established clinical efficacy}} in patients."]]},
+{t:"Comparing the Approaches",n:"Slide 14",e:"⚖️",hook:"<b>Four evidence levels:</b> HSCT established → beti-cel and exa-cel approved → reni-cel investigational → nanomedicine preclinical. Promising ≠ equivalent evidence.",
 L:[
-["A","When we compare these approaches, an important difference becomes clear: their {{evidence is at very different stages}}."],
-["A","{{HSCT is established}}, {{beti-cel and exa-cel are approved}} therapies, while {{nanomedicine remains preclinical}}."],
-["L","And the main challenge is not simply achieving transfusion independence."],
-["L","It is making these treatments {{safer, more affordable, and accessible}}, while ensuring {{long-term follow-up}}."]]},
-{t:"Conclusion and Future Directions",n:"Slides 15–16",hook:"<b>Conclusion → 3 challenges → future → closing line.</b> Challenges: (1) iron overload remains, (2) evidence is unequal (reni-cel investigational, nano preclinical), (3) toxicity, cost, capacity. Future: safer conditioning, affordable, long-term monitoring. Last line: safe, affordable, durable, accessible.",
+["A","Our comparison reveals different levels of clinical evidence."],
+["A","{{HSCT is established}}, {{beti-cel and exa-cel are approved}} therapies, while {{reni-cel remains investigational}} and {{nanomedicine preclinical}}."],
+["L","Therefore, promising results should not be interpreted as {{equivalent evidence}}, especially when studies differ in {{design and follow-up}}."]]},
+{t:"Conclusion and Future Directions",n:"Slides 15–16",e:"🏁",hook:"<b>Three challenges: Safety, Cost, Proof.</b> (1) long-term safety after genetic modification, (2) cost + specialized facilities, (3) promising ≠ proven. Future: safer conditioning, affordable, long-term monitoring. Final line: safe, affordable, durable, accessible.",
 L:[
-["A","Now, what is the most important conclusion of our research?"],
-["A","First, we have {{moved beyond conventional supportive treatment}}."],
-["A","HSCT is an established potentially curative option, while {{beti-cel and exa-cel}} have demonstrated transfusion independence in clinical trials."],
-["A","This represents a major change in the treatment landscape of beta-thalassemia."],
-["L","But our findings also reveal {{three important challenges}}."],
-["L","First, achieving transfusion independence does not automatically mean eliminating every disease-related complication. {{Previously accumulated iron overload}} may still require monitoring and management."],
-["L","Second, promising clinical results do not mean that all therapies have the same level of evidence. {{Reni-cel remains investigational}} in our review, while {{nanomedicine is still at the preclinical stage}}."],
-["L","Third, {{conditioning toxicity, high costs, and limited specialist capacity}} prevent many patients from accessing these advanced treatments."],
-["A","Therefore, future research should focus on {{safer conditioning regimens}}, {{affordable treatment strategies}}, and {{long-term monitoring}} of genetically modified cells."],
-["L","Ultimately, the goal is not just to achieve a cure in clinical trials."],
-["L","It is to make that cure {{safe, affordable, durable, and accessible}} to every patient who needs it."]]},
-{t:"Thank You",n:"Final slide",hook:"<b>Thank you → thank supervisor again → open for questions.</b>",
+["A","So, what does our research actually tell us?"],
+["A","We are moving beyond supportive treatment toward therapies that can achieve {{transfusion independence}}."],
+["A","However, achieving transfusion independence does {{not necessarily eliminate existing iron overload}} or every disease-related complication."],
+["L","Our review highlights {{three major challenges}}."],
+["L","First, {{long-term safety}}, particularly after genetic modification."],
+["L","Second, {{treatment costs}} and the need for {{specialized medical facilities}}."],
+["L","And third, the difference between {{promising experimental results}} and {{proven clinical benefits}}."],
+["L","Nanomedicine is particularly promising, but it still requires {{extensive clinical validation}}."],
+["A","Future research should focus on {{safer conditioning, affordable treatment, and long-term monitoring}}."],
+["L","Ultimately, the goal is not simply to develop a cure, but to make it {{safe, affordable, durable, and accessible}} to every patient."]]},
+{t:"Thank You",n:"Final slide",e:"🎉",hook:"<b>Thank you → thank supervisor again → questions.</b>",
 L:[
-["A","Thank you for your attention, and we would like to thank our supervisor once again for her support."],
-["L","Thank you. We would be happy to answer your questions."]]}
+["A","Thank you for your attention, and thank you again to our supervisor."],
+["L","We would be happy to answer your questions."]]}
 ];
 const FACTS=[
-["EBMT registry: how many patients?","1,493",1],
-["HSCT, EBMT: two-year overall survival?","88%",5],
-["HSCT, EBMT: two-year event-free survival?","81%",5],
-["Turkish multicenter study: five-year overall survival?","92.3%",5],
-["Beti-cel, HGB-207: how many achieved transfusion independence?","20 out of 22 evaluable patients",6],
-["Beti-cel long-term phase III: how many?","37 out of 41 patients",6],
-["Beti-cel long-term median follow-up?","5.9 years",6],
-["Why can’t the beti-cel reports be treated as independent?","They include overlapping patients",6],
-["Exa-cel phase III: how many achieved the outcome?","32 out of 35 evaluable patients",7],
-["Exa-cel: what was the outcome threshold?","At least twelve consecutive months of transfusion independence",7],
-["Reni-cel: how many patients, and what result?","All nine were transfusion-free at last follow-up",8],
-["Reni-cel: three reasons to be cautious?","Small, limited follow-up, stopped early",8],
-["Beti-cel mechanism?","Adds a functional beta-globin gene to the patient’s own stem cells",5],
-["Exa-cel mechanism?","CRISPR-Cas9 edits the BCL11A enhancer → more fetal hemoglobin",7],
-["Reni-cel mechanism?","CRISPR-Cas12a targets the HBG1 and HBG2 promoters → more fetal hemoglobin",8],
-["How often are conventional transfusions given?","Every two to five weeks (plus lifelong iron chelation)",2],
-["Name the four nanomedicine approaches.","Dissolving microneedles (chelator) · cerium-based nanozyme · lipid nanoparticles (gene editing) · oral nanoparticles with DMT1 siRNA",9],
-["Which organs does iron overload damage?","Heart, liver, and endocrine system",1],
-["Three challenges in the conclusion?","1) Previous iron overload still needs management  2) Evidence levels differ (reni-cel investigational, nano preclinical)  3) Toxicity, cost, limited specialist capacity",11],
-["Three future priorities?","Safer conditioning · affordable strategies · long-term monitoring of modified cells",11],
-["Evidence stage of HSCT / beti-cel & exa-cel / nanomedicine?","Established / approved / preclinical",10],
-["Who is the supervisor?","Dr Eman Taher Hamam",0],
-["Ahmed’s and Liqaa’s levels?","Ahmed: Level 4 · Liqaa: Level 3",0]
+["EBMT registry: how many patients?","1,493"],
+["HSCT, EBMT: two-year overall survival?","88%"],
+["HSCT, EBMT: event-free survival?","81%"],
+["Beti-cel long-term phase III: how many achieved transfusion independence?","37 out of 41 patients"],
+["Beti-cel: how is the gene delivered?","Lentiviral vector, into the patient’s own stem cells"],
+["Exa-cel phase III: how many achieved the outcome?","32 out of 35 evaluable patients"],
+["Exa-cel: what was the outcome threshold?","At least twelve consecutive months of transfusion independence"],
+["Reni-cel: how many evaluable patients reached the endpoint?","All six"],
+["Reni-cel: why be cautious?","Small study, stopped early, development has ended"],
+["Exa-cel mechanism?","CRISPR-Cas9 edits the BCL11A enhancer → more fetal hemoglobin"],
+["Reni-cel mechanism?","CRISPR-Cas12a targets the HBG1 and HBG2 promoters → more fetal hemoglobin"],
+["Beti-cel limitations?","Intensive conditioning, specialist facilities, substantial financial resources"],
+["HSCT risks?","GVHD, graft failure, infections, conditioning toxicity (plus limited donor availability)"],
+["Two gene-therapy risks named on the safety slide?","Insertional mutagenesis and off-target editing"],
+["Name the nanomedicine approaches.","Nanoparticle iron chelation · microneedle delivery · nanozymes · lipid nanoparticles for gene editing · DMT1 silencing"],
+["Evidence level of nanomedicine?","Preclinical, with no established clinical efficacy"],
+["Evidence ladder: HSCT, beti-cel, exa-cel, reni-cel, nano?","Established · approved · approved · investigational · preclinical"],
+["Which organs does iron overload damage?","Heart, liver, and endocrine organs"],
+["The three challenges in the conclusion?","1) Long-term safety after genetic modification  2) Costs and specialized facilities  3) Promising results vs proven benefit"],
+["Three future priorities?","Safer conditioning · affordable treatment · long-term monitoring"],
+["The final goal?","Safe, affordable, durable, and accessible for every patient"],
+["Who is the supervisor?","Dr Eman Taher Hamam"],
+["Ahmed’s and Liqaa’s levels?","Ahmed: Level 4 · Liqaa: Level 3"]
 ];
-const NAMES={A:"Ahmed",L:"Liqaa"};
+const NAMES={A:"Ahmed",L:"Liqaa"},FACE={A:"🧑‍⚕️",L:"👩‍⚕️"};
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 let S={mode:"map",role:"A",slide:"all",lvl:1};
-try{Object.assign(S,JSON.parse(localStorage.getItem("trainer")||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem("trainer",JSON.stringify(S))}catch(e){}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("trainer2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("trainer2",JSON.stringify(S))}catch(e){}};
 
-/* tokenise a line into words with a key flag */
-function words(t){
-  const out=[];
-  t.split(/(\{\{.+?\}\})/).forEach(p=>{
-    if(!p)return;
-    const key=p.startsWith("{{");
-    const body=key?p.slice(2,-2):p;
-    body.split(/\s+/).filter(Boolean).forEach(w=>out.push({w,key}));
-  });
-  return out;
-}
+function words(t){const out=[];t.split(/(\{\{.+?\}\})/).forEach(p=>{if(!p)return;const key=p.startsWith("{{");(key?p.slice(2,-2):p).split(/\s+/).filter(Boolean).forEach(w=>out.push({w,key}))});return out}
 const plain=t=>t.replace(/\{\{|\}\}/g,"");
 function hash(a,b,c){let x=Math.imul(a+1,73856093)^Math.imul(b+1,19349663)^Math.imul(c+1,83492791);x^=x>>>13;x=Math.imul(x,1274126177);return (x>>>0)%100}
 function splitPunct(w){const m=w.match(/^([“‘"(]*)(.*?)([.,;:?!”’")]*)$/);return[m[1],m[2],m[3]]}
-
-function visibleSlides(){return SL.map((s,i)=>[s,i]).filter(([s,i])=>S.slide==="all"||+S.slide===i)}
+const visibleSlides=()=>SL.map((s,i)=>[s,i]).filter(([s,i])=>S.slide==="all"||+S.slide===i);
 function say(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
-
-function slideHead(s,i){return `<h2>${esc(s.t)} <span class="n">${s.n}</span></h2>`}
-
-/* views */
-function viewMap(){
-  return `<p class="note">Read these first. Each slide is one idea plus a hook. The chips show who speaks, in order.</p>`+
-  SL.map(s=>{
-    const order=[];s.L.forEach(l=>{if(order[order.length-1]!==l[0])order.push(l[0])});
-    return `<div class="slide">${slideHead(s)}<p class="hook">${s.hook}</p>
-      <div class="flow">${order.map(o=>`<span class="chip ${o}">${NAMES[o]}</span>`).join("→")} · ${s.L.length} turns</div></div>`;
-  }).join("")+
-  `<div class="slide"><h2>Whole talk in one breath</h2><p class="hook" style="margin:0"><b>Disease</b> (gene → anemia + iron) → <b>old care</b> (transfuse + chelate, no cure) → <b>method</b> → <b>HSCT</b> (88/81/92.3, GVHD) → <b>beti-cel</b> (adds gene, 20/22, 37/41) → <b>exa-cel</b> (edits BCL11A, 32/35) → <b>reni-cel</b> (9, cautious) → <b>safety</b> → <b>nano</b> (preclinical) → <b>compare</b> (3 evidence stages) → <b>conclusion</b> (3 challenges, safe + affordable + durable + accessible).</p></div>`;
+function burst(x,y,n=14){
+  const em=["🩸","⭐","✨","🎉","💙","💗","🧬"];
+  for(let i=0;i<n;i++){const s=document.createElement("span");s.className="conf";s.textContent=em[i%em.length];
+    s.style.left=x+"px";s.style.top=y+"px";
+    s.style.setProperty("--dx",(Math.random()*340-170)+"px");s.style.setProperty("--dy",(Math.random()*-260-40)+"px");s.style.setProperty("--r",(Math.random()*720-360)+"deg");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}
 }
-function lineRow(sp,inner,extra=""){return `<div class="line ${sp} ${extra}"><div class="who">${NAMES[sp]}</div>${inner}</div>`}
+const head=(s)=>`<h2><span class="t">${s.e} ${esc(s.t)}</span><span class="n">${s.n}</span></h2>`;
+const who=sp=>`<div class="who"><i>${FACE[sp]}</i>${NAMES[sp]}</div>`;
+const lineRow=(sp,inner,extra="")=>`<div class="line ${sp} ${extra}">${who(sp)}${inner}</div>`;
+
+function viewMap(){
+  return `<div class="note">🗺️ <b>Start here.</b> One idea + one memory hook per slide. Chips show who talks, in order.</div>`+
+  SL.map(s=>{const order=[];s.L.forEach(l=>{if(order[order.length-1]!==l[0])order.push(l[0])});
+    return `<div class="slide" style="margin-top:34px">${head(s)}<p class="hook">${s.hook}</p><div class="flow">${order.map(o=>`<span class="chip ${o}">${NAMES[o]}</span>`).join("➜")} · ${s.L.length} turns</div></div>`}).join("")+
+  `<div class="slide" style="margin-top:34px"><h2><span class="t">🎬 The whole talk in one breath</span></h2><p class="hook" style="margin:0"><b>Disease</b> (gene → anemia → iron) ➜ <b>old care</b> (transfuse + chelate) ➜ <b>method</b> ➜ <b>HSCT</b> (1,493 · 88 · 81) ➜ <b>beti-cel</b> (adds gene, 37/41) ➜ <b>exa-cel</b> (edits BCL11A, 32/35) ➜ <b>reni-cel</b> (6, stopped) ➜ <b>safety</b> ➜ <b>nano</b> (preclinical) ➜ <b>compare</b> (4 levels) ➜ <b>conclusion</b> (Safety · Cost · Proof) ➜ <b>safe, affordable, durable, accessible</b>.</p></div>`;
+}
 function viewRead(){
-  return visibleSlides().map(([s,si])=>`<div class="slide">${slideHead(s)}<p class="hook">${s.hook}</p>`+
-    s.L.map(([sp,t],li)=>lineRow(sp,`<div class="txt">${esc(t).replace(/\{\{(.+?)\}\}/g,'<span class="k">$1</span>')}</div><button class="say" data-say="${si}:${li}" title="Read aloud" aria-label="Read aloud">🔊</button>`)).join("")+`</div>`).join("");
+  return visibleSlides().map(([s,si])=>`<div class="slide" style="margin-top:34px">${head(s)}<p class="hook">${s.hook}</p>`+
+    s.L.map(([sp,t],li)=>lineRow(sp,`<div class="txt">${esc(t).replace(/\{\{(.+?)\}\}/g,'<span class="k">$1</span>')}</div><button class="say" data-say="${si}:${li}" aria-label="Read aloud">🔊</button>`)).join("")+`</div>`).join("");
 }
 function viewBlanks(){
   const pct=[0,35,70,100][S.lvl-1];
-  return `<p class="note">Tap a blank to reveal it. Level ${S.lvl}: ${["only key terms and numbers","key terms plus about a third of the other words","about two thirds of the words","almost every word"][S.lvl-1]} are hidden.</p>`+
-  visibleSlides().map(([s,si])=>`<div class="slide">${slideHead(s)}`+
+  return `<div class="note">🕳️ Tap a yellow blank to reveal it. <b>${["Keys","Medium","Hard","Max"][S.lvl-1]}</b> mode: ${["only key terms and numbers","key terms plus ~⅓ of other words","~⅔ of the words","almost every word"][S.lvl-1]} hidden.</div>`+
+  visibleSlides().map(([s,si])=>`<div class="slide" style="margin-top:34px">${head(s)}`+
     s.L.map(([sp,t],li)=>{
-      const html=words(t).map((o,wi)=>{
-        const [a,core,z]=splitPunct(o.w);
+      const html=words(t).map((o,wi)=>{const [a,core,z]=splitPunct(o.w);
         const hide=core&&(o.key||(core.length>=(S.lvl===4?1:3)&&hash(si,li,wi)<pct));
-        return hide?`${esc(a)}<button class="bl" style="min-width:${Math.max(core.length,2)}ch"><span>${esc(core)}</span></button>${esc(z)}`:esc(o.w);
-      }).join(" ");
-      return lineRow(sp,`<div class="txt">${html}</div>`);
-    }).join("")+`</div>`).join("");
+        return hide?`${esc(a)}<button class="bl" style="min-width:${Math.max(core.length,2)}ch"><span>${esc(core)}</span></button>${esc(z)}`:esc(o.w)}).join(" ");
+      return lineRow(sp,`<div class="txt">${html}</div>`)}).join("")+`</div>`).join("");
 }
 function viewLetters(){
-  return `<p class="note">Only the first letter of each word. Say the line aloud, then tap it to check.</p>`+
-  visibleSlides().map(([s,si])=>`<div class="slide">${slideHead(s)}`+
-    s.L.map(([sp,t])=>{
-      const ab=plain(t).split(/\s+/).map(w=>{const [a,c,z]=splitPunct(w);return a+(c?c[0]+"·".repeat(Math.max(c.length-1,0)):"")+z}).join(" ");
-      return lineRow(sp,`<div class="txt"><span class="abbr">${esc(ab)}</span><span class="full">${esc(plain(t))}</span></div>`,"tg");
-    }).join("")+`</div>`).join("");
+  return `<div class="note">🔤 Only first letters. Say the line out loud, then tap the bubble to check.</div>`+
+  visibleSlides().map(([s])=>`<div class="slide" style="margin-top:34px">${head(s)}`+
+    s.L.map(([sp,t])=>{const ab=plain(t).split(/\s+/).map(w=>{const [a,c,z]=splitPunct(w);return a+(c?c[0]+"·".repeat(Math.max(c.length-1,0)):"")+z}).join(" ");
+      return lineRow(sp,`<div class="txt"><span class="abbr">${esc(ab)}</span><span class="full">${esc(plain(t))}</span></div>`,"tg")}).join("")+`</div>`).join("");
 }
 let hintOn=false;
 function viewMine(){
-  const mineAll=S.role==="B";
-  return `<p class="note">${mineAll?"Every line is hidden.":`Your lines (<b>${NAMES[S.role]}</b>) are hidden; your partner’s lines stay visible as cues.`} Say your line, then tap the dashed box to check. <label><input type="checkbox" id="hint" ${hintOn?"checked":""}> show first words</label></p>`+
-  visibleSlides().map(([s,si])=>`<div class="slide">${slideHead(s)}`+
-    s.L.map(([sp,t])=>{
-      const mine=mineAll||sp===S.role;
-      const pl=plain(t);
+  const all=S.role==="B";
+  return `<div class="note">🎭 ${all?"Every line is hidden.":`<b>${NAMES[S.role]}’s</b> lines are hidden; your partner’s lines are your cues.`} Say it, then tap the dashed bubble. <label><input type="checkbox" id="hint" ${hintOn?"checked":""}> show first words</label></div>`+
+  visibleSlides().map(([s])=>`<div class="slide" style="margin-top:34px">${head(s)}`+
+    s.L.map(([sp,t])=>{const mine=all||sp===S.role,pl=plain(t);
       if(!mine)return lineRow(sp,`<div class="txt">${esc(pl)}</div>`);
       const first=pl.split(/\s+/).slice(0,3).join(" ");
-      return lineRow(sp,`<div class="txt"><span class="ph">Your line${hintOn?` — “${esc(first)}…”`:""}</span><span class="reveal">${esc(pl)}</span></div>`,"mine");
-    }).join("")+`</div>`).join("");
+      return lineRow(sp,`<div class="txt"><span class="ph">🤫 Your line${hintOn?` — “${esc(first)}…”`:""}</span><span class="reveal">${esc(pl)}</span></div>`,"mine")}).join("")+`</div>`).join("");
 }
 
 /* decks */
 let deck=null;
-function buildCueDeck(){
-  const cards=[];
-  visibleSlides().forEach(([s,si])=>s.L.forEach(([sp,t],li)=>{
-    if(S.role!=="B"&&sp!==S.role)return;
-    const prev=li>0?s.L[li-1]:null;
-    cards.push({front:li===0?`Slide opener — “${s.t}”`:`What do you say next?`,
-      cue:prev?`${NAMES[prev[0]]}: “${plain(prev[1])}”`:`(Start of ${s.n}, “${s.t}”)`,
-      back:plain(t),tag:`${NAMES[sp]} · ${s.n}`});
-  }));
-  return cards;
-}
-function buildNumDeck(){
-  return FACTS.filter(f=>S.slide==="all"||true).map(f=>({front:f[0],cue:"",back:f[1],tag:"Key fact"}));
-}
 function startDeck(kind,shuffle){
-  let cards=kind==="cue"?buildCueDeck():buildNumDeck();
+  let cards=[];
+  if(kind==="cue"){
+    visibleSlides().forEach(([s])=>s.L.forEach(([sp,t],li)=>{
+      if(S.role!=="B"&&sp!==S.role)return;
+      const prev=li>0?s.L[li-1]:null;
+      cards.push({front:li===0?`Open this slide: “${s.t}”`:"What do you say next?",
+        cue:prev?`${NAMES[prev[0]]} just said: “${plain(prev[1])}”`:`(Start of ${s.n} — ${s.t})`,
+        back:plain(t),tag:`${FACE[sp]} ${NAMES[sp]} · ${s.n}`})}));
+  }else if(kind==="nums"){cards=FACTS.map(f=>({front:f[0],cue:"",back:f[1],tag:"🔢 Key fact"}))}
+  else{
+    SL.forEach(s=>s.L.forEach(([sp,t])=>{const p=plain(t);if(p.length>40)cards.push({front:p,sp,tag:s.n})}));
+    shuffle=true;
+  }
   if(shuffle)cards=cards.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  deck={kind,cards,i:0,shown:false,got:0,again:0,queue:cards.slice(),shuffle};
+  deck={kind,total:cards.length,queue:cards.slice(),shown:false,got:0,again:0,streak:0,best:0,shuffle,fb:""};
 }
 function viewDeck(kind){
   if(!deck||deck.kind!==kind)startDeck(kind,false);
   const d=deck;
-  const head=`<div class="row" style="margin-bottom:10px"><button class="btn sm" id="shuf">${d.shuffle?"Shuffled ✓":"Shuffle"}</button><button class="btn sm" id="restart">Restart</button><span class="note" style="margin:0">${kind==="cue"?"Cards use your selected role and slide.":"All key numbers and facts."}</span></div>`;
-  if(!d.queue.length)return head+`<div class="deck done"><div style="font-size:32px">🎉</div><div class="front">Round complete</div><p>Got it: <b>${d.got}</b> · Needed again: <b>${d.again}</b></p><div class="acts" style="justify-content:center"><button class="btn main" id="restart2">Go again</button></div></div>`;
+  const ctrl=kind==="who"?"":`<div class="row" style="margin-bottom:12px"><button class="btn sm" id="shuf">${d.shuffle?"🔀 Shuffled":"🔀 Shuffle"}</button><button class="btn sm" id="restart">🔄 Restart</button></div>`;
+  const pct=d.total?Math.round((d.total-d.queue.length)/d.total*100):0;
+  if(!d.queue.length)return ctrl+`<div class="deck done"><div class="big-emoji">🏆</div><div class="front">Round complete!</div><p>✅ ${d.got} · 🔁 ${d.again} · 🔥 best streak ${d.best}</p><button class="btn main" id="restart2">Play again</button></div>`;
   const c=d.queue[0];
-  return head+`<div class="deck ${d.shown?"shown":""}" id="deck">
-    <div class="meta"><span>${c.tag}</span><span>${d.queue.length} left · ✓ ${d.got} · ↻ ${d.again}</span></div>
+  const prog=`<div class="meter" title="${pct}%"><i style="width:${pct}%"></i></div>`;
+  if(kind==="who")return `<div class="deck big" id="deck">
+    <div class="meta"><span class="tag">🎯 Who said it?</span><span><span class="stat">✅ ${d.got}</span> <span class="stat">❌ ${d.again}</span> <span class="stat">🔥 ${d.streak}</span></span></div>${prog}
+    <div class="front">“${esc(c.front)}”</div>
+    <div class="fb ${d.fb.startsWith("✅")?"ok":"no"}">${esc(d.fb)}</div>
+    <div class="acts"><button class="btn" style="background:var(--A)" data-pick="A">🧑‍⚕️ Ahmed</button><button class="btn" style="background:var(--L)" data-pick="L">👩‍⚕️ Liqaa</button></div></div>`;
+  return ctrl+`<div class="deck ${d.shown?"shown":""}" id="deck">
+    <div class="meta"><span class="tag">${c.tag}</span><span><span class="stat">${d.queue.length} left</span> <span class="stat">🔥 ${d.streak}</span></span></div>${prog}
     ${c.cue?`<div class="cue">${esc(c.cue)}</div>`:""}
     <div class="front">${esc(c.front)}</div>
     <div class="back">${esc(c.back)}</div>
-    <div class="acts">${d.shown?`<button class="btn good" data-a="got">Got it</button><button class="btn again" data-a="again">Again</button>${kind==="cue"?`<button class="btn sm" data-a="say">🔊</button>`:""}`:`<button class="btn main" data-a="show">Show answer</button>`}</div>
-    <div class="note" style="margin:0">Keyboard: Space = show · → = got it · ← = again</div></div>`;
+    <div class="acts">${d.shown?`<button class="btn good" data-a="got">😎 Got it</button><button class="btn again" data-a="again">🤔 Again</button>${kind==="cue"?`<button class="btn sm" data-a="say">🔊</button>`:""}`:`<button class="btn main" data-a="show">👀 Show answer</button>`}</div>
+    <div style="font-size:13px;opacity:.65">Keys: Space = show · → got it · ← again</div></div>`;
 }
-function deckAct(a){
+function deckAct(a,ev){
   const d=deck;if(!d||!d.queue.length)return;
-  if(a==="show"){d.shown=true}
-  else if(a==="got"&&d.shown){d.queue.shift();d.got++;d.shown=false}
-  else if(a==="again"&&d.shown){d.queue.push(d.queue.shift());d.again++;d.shown=false}
+  if(a==="show")d.shown=true;
+  else if(a==="got"&&d.shown){d.queue.shift();d.got++;d.streak++;d.best=Math.max(d.best,d.streak);d.shown=false;
+    if(d.streak%3===0||!d.queue.length)burst(innerWidth/2,innerHeight/2)}
+  else if(a==="again"&&d.shown){d.queue.push(d.queue.shift());d.again++;d.streak=0;d.shown=false}
   else if(a==="say"){say(d.queue[0].back);return}
   render(false);
 }
+function pick(sp){
+  const d=deck;if(!d||!d.queue.length)return;
+  const c=d.queue[0];
+  if(sp===c.sp){d.got++;d.streak++;d.best=Math.max(d.best,d.streak);d.fb="✅ Yes! It was "+NAMES[sp]+" ("+c.tag+")";if(d.streak%3===0)burst(innerWidth/2,innerHeight/2,10)}
+  else{d.again++;d.streak=0;d.fb="❌ Nope — it was "+NAMES[c.sp]+" ("+c.tag+")"}
+  d.queue.shift();render(false);
+}
 
-/* chrome */
-const MODES=[["map","1 · Map"],["read","2 · Read"],["blanks","3 · Blanks"],["letters","4 · First letters"],["mine","5 · My lines"],["cue","6 · Cue cards"],["nums","7 · Numbers"]];
+const MODES=[["map","🗺️ Map"],["read","📖 Read"],["blanks","🕳️ Blanks"],["letters","🔤 Letters"],["mine","🎭 My lines"],["cue","🃏 Cue cards"],["nums","🔢 Numbers"],["who","🎯 Who said it?"]];
 function chrome(){
-  $("#tabs").innerHTML=MODES.map(([k,l])=>`<button data-mode="${k}" class="${S.mode===k?"on":""}">${l}</button>`).join("");
-  $("#roleSeg").innerHTML="I am:"+[["A","Ahmed"],["L","Liqaa"],["B","Both"]].map(([k,l])=>`<button data-role="${k}" class="${S.role===k?"on":""}">${l}</button>`).join("");
-  $("#slideSel").innerHTML=`<option value="all">All slides</option>`+SL.map((s,i)=>`<option value="${i}" ${String(S.slide)===String(i)?"selected":""}>${s.n}: ${esc(s.t)}</option>`).join("");
-  const showLvl=S.mode==="blanks";
-  $("#lvlSeg").style.display=showLvl?"flex":"none";
-  $("#lvlSeg").innerHTML="Blanks:"+[1,2,3,4].map(n=>`<button data-lvl="${n}" class="${S.lvl===n?"on":""}">${["Keys","Medium","Hard","Max"][n-1]}</button>`).join("");
-  const showRev=["blanks","letters","mine"].includes(S.mode);
-  $("#revAll").style.display=$("#hideAll").style.display=showRev?"inline-block":"none";
-  $("#slideSel").style.display=["map","nums"].includes(S.mode)?"none":"inline-block";
-  $("#roleSeg").style.display=["mine","cue"].includes(S.mode)?"flex":"none";
+  $("#tabs").innerHTML=MODES.map(([k,l])=>`<button class="tab ${S.mode===k?"on":""}" data-mode="${k}">${l}</button>`).join("");
+  $("#roleSeg").innerHTML="I am"+[["A","Ahmed"],["L","Liqaa"],["B","Both"]].map(([k,l])=>`<button class="pill ${S.role===k?"on":""}" data-role="${k}">${l}</button>`).join("");
+  $("#slideSel").innerHTML=`<option value="all">🎞️ All slides</option>`+SL.map((s,i)=>`<option value="${i}" ${String(S.slide)===String(i)?"selected":""}>${s.e} ${s.n}: ${esc(s.t)}</option>`).join("");
+  $("#lvlSeg").innerHTML=[1,2,3,4].map(n=>`<button class="pill ${S.lvl===n?"on":""}" data-lvl="${n}">${["🌱 Keys","🌿 Medium","🌳 Hard","🔥 Max"][n-1]}</button>`).join("");
+  const m=S.mode;
+  $("#lvlSeg").style.display=m==="blanks"?"flex":"none";
+  $("#revAll").style.display=$("#hideAll").style.display=["blanks","letters","mine"].includes(m)?"inline-block":"none";
+  $("#slideSel").style.display=["map","nums","who"].includes(m)?"none":"inline-block";
+  $("#roleSeg").style.display=["mine","cue"].includes(m)?"flex":"none";
 }
 function render(full=true){
-  if(full){chrome();if(S.mode==="cue"||S.mode==="nums")deck=null}
+  if(full){chrome();if(["cue","nums","who"].includes(S.mode))deck=null}
   const m=S.mode;
-  $("#main").innerHTML=m==="map"?viewMap():m==="read"?viewRead():m==="blanks"?viewBlanks():m==="letters"?viewLetters():m==="mine"?viewMine():m==="cue"?viewDeck("cue"):viewDeck("nums");
+  $("#main").innerHTML=m==="map"?viewMap():m==="read"?viewRead():m==="blanks"?viewBlanks():m==="letters"?viewLetters():m==="mine"?viewMine():m==="cue"?viewDeck("cue"):m==="nums"?viewDeck("nums"):viewDeck("who");
   if(full)window.scrollTo(0,0);
   save();
 }
-
 document.addEventListener("click",e=>{
-  const t=e.target;
-  let el;
+  const t=e.target;let el;
   if(el=t.closest("[data-mode]")){S.mode=el.dataset.mode;render();return}
   if(el=t.closest("[data-role]")){S.role=el.dataset.role;render();return}
   if(el=t.closest("[data-lvl]")){S.lvl=+el.dataset.lvl;render();return}
   if(el=t.closest("[data-say]")){const[a,b]=el.dataset.say.split(":");say(plain(SL[a].L[b][1]));return}
-  if(el=t.closest(".bl")){el.classList.toggle("on");return}
+  if(el=t.closest(".bl")){el.classList.toggle("on");if(el.classList.contains("on")){const r=el.getBoundingClientRect();}return}
   if(el=t.closest(".line.tg")){el.classList.toggle("on");return}
   if(el=t.closest(".line.mine")){el.classList.toggle("on");return}
   if(el=t.closest("[data-a]")){deckAct(el.dataset.a);return}
-  if(t.id==="shuf"){startDeck(S.mode==="cue"?"cue":"nums",!deck.shuffle);render(false);return}
-  if(t.id==="restart"||t.id==="restart2"){startDeck(S.mode==="cue"?"cue":"nums",deck&&deck.shuffle);render(false);return}
+  if(el=t.closest("[data-pick]")){pick(el.dataset.pick);return}
+  if(t.id==="shuf"){startDeck(S.mode,!deck.shuffle);render(false);return}
+  if(t.id==="restart"||t.id==="restart2"){startDeck(S.mode,deck&&deck.shuffle);render(false);return}
   if(t.id==="revAll"){document.querySelectorAll(".bl,.line.tg,.line.mine").forEach(x=>x.classList.add("on"));return}
   if(t.id==="hideAll"){document.querySelectorAll(".bl,.line.tg,.line.mine").forEach(x=>x.classList.remove("on"));return}
 });
 document.addEventListener("change",e=>{
   if(e.target.id==="slideSel"){S.slide=e.target.value;render()}
-  if(e.target.id==="hint"){hintOn=e.target.checked;const open=[...document.querySelectorAll(".line.mine.on")].length;render(false)}
+  if(e.target.id==="hint"){hintOn=e.target.checked;render(false)}
 });
 document.addEventListener("keydown",e=>{
-  if(!["cue","nums"].includes(S.mode)||!deck)return;
-  if(e.target.matches("select,input"))return;
-  if(e.key===" "){e.preventDefault();deckAct(deck.shown?"got":"show");if(false){}}
+  if(!["cue","nums"].includes(S.mode)||!deck||e.target.matches("select,input"))return;
+  if(e.key===" "){e.preventDefault();deckAct(deck.shown?"got":"show")}
   else if(e.key==="ArrowRight")deckAct("got");
   else if(e.key==="ArrowLeft")deckAct("again");
 });
