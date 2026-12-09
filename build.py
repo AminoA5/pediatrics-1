@@ -11,6 +11,17 @@ counter = ("" if not GC else
     '<script>if(/\\.github\\.io$/.test(location.hostname)){var g=document.createElement("script");'
     f'g.async=1;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://{GC}.goatcounter.com/count";'
     'document.head.appendChild(g)}</script>\n')
+# No-account counter (Abacus): counts visits, unique visitors (once per browser) and PDF downloads.
+# Numbers are shown on stats.html, which no page links to.
+AB = json.load(open(os.path.join(HERE, "src/analytics.json"), encoding="utf8")).get("abacus", "").strip()
+def abacus(page):
+    if not AB: return ""
+    return ('<script>(function(){if(!/\\.github\\.io$/.test(location.hostname))return;'
+        f'var B="https://abacus.jasoncameron.dev/hit/{AB}/";function h(k){{try{{fetch(B+k,{{keepalive:true}}).catch(function(){{}})}}catch(e){{}}}}'
+        f'h("views");h("page-{page}");'
+        'try{if(!localStorage.getItem("p1v")){localStorage.setItem("p1v","1");h("visitors")}}catch(e){}'
+        'document.querySelectorAll("a[href$=\'.pdf\']").forEach(function(a){a.addEventListener("click",function(){h("pdf-"+a.getAttribute("href").split("/").pop().replace(".pdf",""))})})'
+        '})()</script>\n')
 
 def page_head(title):
     return tpl.split("<body>")[0].replace("<title>Pediatrics 1</title>", f"<title>{html.escape(title)}</title>")
@@ -28,7 +39,7 @@ for L in lectures:
     t = t.replace("<p>One section per lecture, with guided sections, diagrams, calculators, flashcards, a quiz and audio.</p>",
                   f"<p>{html.escape(L['d'])}</p>")
     t = t.replace('<span class="by">Made by Amino</span>', '<span class="by">Pediatrics 1 · Made by Amino</span>')
-    t = t.replace("</body>", counter + "</body>")
+    t = t.replace("</body>", counter + abacus(L["id"]) + "</body>")
     open(os.path.join(HERE, L["file"]), "w", encoding="utf8").write(t)
 
 cards = "".join(
@@ -76,8 +87,27 @@ lib = f'''<!DOCTYPE html>
   </script>
 </main>
 <footer class="ft"><span class="by">Made by Amino</span></footer>
-{counter}</body>
+{counter}{abacus("library")}</body>
 </html>
 '''
 open(os.path.join(HERE, "index.html"), "w", encoding="utf8").write(lib)
+
+if AB:
+    keys = [("visitors", "Visitors (different people)"), ("views", "Page views (all visits)"), ("page-library", "Library page")]
+    keys += [("page-" + L["id"], L["t"]) for L in lectures] + [("pdf-" + L["id"], L["t"] + " — PDF downloads") for L in lectures]
+    rows = "".join(f'<tr><td>{html.escape(t)}</td><td class="v" data-k="{k}">…</td></tr>' for k, t in keys)
+    stats = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Visitors · Pediatrics 1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>td.v{{{{text-align:right;font-weight:700;font-size:1.2em}}}}table{{{{width:100%}}}}</style></head>
+<body class="lib"><main class="wrap" style="padding-top:28px">
+<div class="eyebrow">Pediatrics 1 · Private</div><h3>Visitor numbers</h3>
+<div class="c"><table class="tbl"><tbody>{rows}</tbody></table></div>
+<p class="lbl" style="margin-top:10px">Counted since counting was switched on. Visitors = different browsers/phones; Page views = every open. Opening this page does not count.</p>
+</main><script>
+document.querySelectorAll("td.v").forEach(function(td){{{{fetch("https://abacus.jasoncameron.dev/get/{AB}/"+td.dataset.k).then(function(r){{{{return r.ok?r.json():{{{{value:0}}}}}}}}).then(function(j){{{{td.textContent=j.value}}}}).catch(function(){{{{td.textContent="?"}}}})}}}});
+</script></body></html>
+'''
+    open(os.path.join(HERE, "stats.html"), "w", encoding="utf8").write(stats.replace("{{","{").replace("}}","}"))
 print("built", [L["file"] for L in lectures] + ["index.html"])

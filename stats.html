@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Visitors · Pediatrics 1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>td.v{text-align:right;font-weight:700;font-size:1.2em}table{width:100%}</style></head>
+<body class="lib"><main class="wrap" style="padding-top:28px">
+<div class="eyebrow">Pediatrics 1 · Private</div><h3>Visitor numbers</h3>
+<div class="c"><table class="tbl"><tbody><tr><td>Visitors (different people)</td><td class="v" data-k="visitors">…</td></tr><tr><td>Page views (all visits)</td><td class="v" data-k="views">…</td></tr><tr><td>Library page</td><td class="v" data-k="page-library">…</td></tr><tr><td>Gastroenteritis &amp; Dehydration</td><td class="v" data-k="page-gastroenteritis">…</td></tr><tr><td>Short Stature &amp; Congenital Hypothyroidism</td><td class="v" data-k="page-short-stature-hypothyroidism">…</td></tr><tr><td>Gastroenteritis &amp; Dehydration — PDF downloads</td><td class="v" data-k="pdf-gastroenteritis">…</td></tr><tr><td>Short Stature &amp; Congenital Hypothyroidism — PDF downloads</td><td class="v" data-k="pdf-short-stature-hypothyroidism">…</td></tr></tbody></table></div>
+<p class="lbl" style="margin-top:10px">Counted since counting was switched on. Visitors = different browsers/phones; Page views = every open. Opening this page does not count.</p>
+</main><script>
+document.querySelectorAll("td.v").forEach(function(td){fetch("https://abacus.jasoncameron.dev/get/peds1-4f43fe2d/"+td.dataset.k).then(function(r){return r.ok?r.json():{value:0}}).then(function(j){td.textContent=j.value}).catch(function(){td.textContent="?"})});
+</script></body></html>
