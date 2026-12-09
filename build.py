@@ -104,9 +104,14 @@ if AB:
 <body class="lib"><main class="wrap" style="padding-top:28px">
 <div class="eyebrow">Pediatrics 1 · Private</div><h3>Visitor numbers</h3>
 <div class="c"><table class="tbl"><tbody>{rows}</tbody></table></div>
+<div class="row" style="margin-top:12px;gap:10px;align-items:center"><button class="btn p" id="rf">Refresh ↻</button><span class="lbl" id="st"></span></div>
 <p class="lbl" style="margin-top:10px">Counted since counting was switched on. Visitors = different browsers/phones; Page views = every open. Opening this page does not count.</p>
 </main><script>
-document.querySelectorAll("td.v").forEach(function(td){{{{fetch("https://abacus.jasoncameron.dev/get/{AB}/"+td.dataset.k).then(function(r){{{{return r.ok?r.json():{{{{value:0}}}}}}}}).then(function(j){{{{td.textContent=j.value}}}}).catch(function(){{{{td.textContent="?"}}}})}}}});
+function load(){{{{var m=document.getElementById("st");m.textContent="Loading…";var n=0,bad=0,all=document.querySelectorAll("td.v");
+all.forEach(function(td){{{{td.textContent="…";fetch("https://abacus.jasoncameron.dev/get/{AB}/"+td.dataset.k+"?t="+Date.now(),{{{{cache:"no-store"}}}})
+.then(function(r){{{{if(r.status===404)return {{{{value:0}}}};if(!r.ok)throw 0;return r.json()}}}}).then(function(j){{{{td.textContent=j.value}}}}).catch(function(){{{{td.textContent="?";bad++}}}})
+.then(function(){{{{if(++n===all.length)m.textContent=bad?"Some numbers could not be loaded. Tap Refresh.":"Updated "+new Date().toLocaleTimeString()}}}})}}}})}}}}
+document.getElementById("rf").onclick=load;load();
 </script></body></html>
 '''
     open(os.path.join(HERE, "stats.html"), "w", encoding="utf8").write(stats.replace("{{","{").replace("}}","}"))
