@@ -114,17 +114,15 @@ def ss_diagrams(L):
     return s
 
 body = ""
-# cover
-body += '<section class="cover"><div class="sun"></div><div class="grid"></div><div class="cv-in"><div class="eyebrow">Pediatrics 1 · Study workbook</div><h1>Pediatrics <span>1</span></h1><div class="by">Made by Amino</div><p>Every lecture from the study portal, organised for revision: guided sections, diagrams, decision pathways, flashcards and quizzes, with space to write your own notes.</p>'
-body += '<div class="toc">' + "".join(
-    f'<div class="ti"><div class="num">{i+1:02d}</div><div><div class="tl">{esc(L["n"])}</div><div class="tt">{esc(L["t"])}</div></div></div>' for i, L in enumerate(LS)) + "</div>"
-body += '<div class="how"><b>How to use:</b> type in the note boxes, answer fields and tick boxes in any PDF reader, or write on the ruled lines with a pen or stylus.</div></div></section>'
-
-for i, L in enumerate(LS):
+def build(i, L):
+    global body
+    body = ""
     D = L["D"]; k = D["KEY"]
-    body += f'<section class="opener"><div class="sun"></div><div class="grid"></div><div class="cv-in"><div class="bignum">{i+1:02d}</div><div class="eyebrow">{esc(L["n"])} · Pediatrics 1</div><h1>{mk("H1", k)}{esc(L["t"])}</h1>{reg(k, f"{i+1:02d} · "+L["t"])}<p>{esc(L["d"])}</p>'
-    body += '<div class="contents"><div class="tl">In this lecture</div><ol>' + "".join(
-        f"<li>{x}</li>" for x in ["Overview and pearls", f"Learn: {len(D['SEC'])} sections", "Diagrams", "Decision pathways", f"Journey: {len(D['JOURNEY'])} stations", f"Flashcards: {len(D['CARDS'])}", f"Quiz: {len(D['QZ'])} questions and answer key", "Notes pages"]) + "</ol></div></div></section>"
+    body += f'<section class="opener"><div class="sun"></div><div class="grid"></div><div class="cv-in"><div class="bignum">{i+1:02d}</div><div class="eyebrow">{esc(L["n"])} · Pediatrics 1</div><h1>{mk("H1", k)}{esc(L["t"])}</h1>{reg(k, L["t"])}<div class="by">Made by Amino</div></div></section>'
+    body += f'<section class="pg">{H(2, "About this lecture", k+"ab")}<div class="c pn"><div class="eyebrow">{esc(L["n"])} · Pediatrics 1</div><h3 style="margin:2mm 0 2mm">{esc(L["t"])}</h3><p>{esc(L["d"])}</p></div>'
+    body += '<div class="c contents2"><div class="eyebrow">In this lecture</div><ol class="pearl">' + "".join(
+        f"<li>{x}</li>" for x in ["Overview and pearls", f"Learn: {len(D['SEC'])} sections", "Diagrams", "Decision pathways", f"Journey: {len(D['JOURNEY'])} stations", f"Flashcards: {len(D['CARDS'])}", f"Quiz: {len(D['QZ'])} questions and answer key", "Notes pages"]) + "</ol></div>"
+    body += '<div class="c"><div class="eyebrow">How to use this PDF</div><ul><li><b>Type</b> in the “My notes” boxes, answer fields and tick boxes in any PDF reader (Adobe Acrobat, Apple Books, Preview).</li><li><b>Write by hand</b> on the ruled lines in GoodNotes, Notability or on paper.</li><li>Use the <b>bookmarks</b> to jump to any section.</li>' + ('<li>Points the doctor stressed carry a <span class="dr">Dr’s focus</span> tag.</li>' if 'class="dr"' in json.dumps(D) else "") + '</ul></div></section>'
     # overview
     body += f'<section class="pg">{H(2, "Overview", k+"ov")}<div class="c"><div class="eyebrow">Must-know pearls</div><ol class="pearl">' + "".join(f"<li>{p}</li>" for p in D["PEARLS"]) + f'</ol></div><div class="note">{D["NOTE"]}</div>'
     body += field(k + "ov", lines=8) + "</section>"
@@ -160,9 +158,13 @@ for i, L in enumerate(LS):
     body += f'<section class="pg">{H(2, "Notes", k+"nt")}' + field(k + "np1", cls="nb full", label=esc(L["t"]) + " · notes", lines=30) + "</section>"
 
 CSS = open(sys.argv[3]).read()
-doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Pediatrics 1 · Study workbook</title>
+import os
+for i, L in enumerate(LS):
+    build(i, L)
+    doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{esc(L["t"])} · Pediatrics 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>{body}</body></html>'''
-open(OUT, "w").write(doc)
-json.dump({"titles":TITLES,"map":MAP},open(OUT+".titles.json","w"))
-print("fields", FID[0])
+    p = os.path.join(OUT, L["id"] + ".html")
+    open(p, "w").write(doc)
+    json.dump({"titles": TITLES, "map": MAP, "title": L["t"], "n": L["n"]}, open(p + ".titles.json", "w"))
+    print(L["id"], "fields so far", FID[0])

@@ -88,6 +88,6 @@ for i, page in enumerate(doc):
     page.insert_text((page.rect.x0 + 40, page.rect.y1 - 22), "Pediatrics 1 · Made by Amino", fontname="jak", fontfile=font, fontsize=7.5, color=col)
     num = f"{i+1} / {n}"
     page.insert_text((page.rect.x1 - 40 - doc_font.text_length(num, 7.5), page.rect.y1 - 22), num, fontname="jak", fontfile=font, fontsize=7.5, color=col)
-doc.set_metadata({"title": "Pediatrics 1 · Study workbook", "author": "Amino", "subject": "Pediatrics lectures workbook"})
+doc.set_metadata({"title": META["title"] + " · Pediatrics 1", "author": "Amino", "subject": META["n"] + " · Pediatrics 1 workbook"})
 doc.save(dst, garbage=3, deflate=True)
 print("pages", n, "widgets", sum(len(list(p.widgets())) for p in doc))

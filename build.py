@@ -29,6 +29,7 @@ cards = "".join(
     f'<div class="lbl" style="color:#fff">{html.escape(L["n"])}</div></div><div class="lec-body">'
     f'<h3>{html.escape(L["t"])}</h3><p>{html.escape(L["d"])}</p><span class="btn p">Open lecture →</span></div></a>'
     for i, L in enumerate(lectures))
+dls = "".join(f'<a class="btn p wbdl" href="pdf/{html.escape(L["id"])}.pdf" download>{html.escape(L["t"])} (PDF) ↓</a>' for L in lectures)
 lib = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,15 +56,15 @@ lib = f'''<!DOCTYPE html>
   <h3>Choose a lecture</h3>
   <div class="lib-grid">{cards}</div>
   <p class="lbl">More lectures will be added here as they are uploaded.</p>
-  <div class="c pn" style="margin-top:24px"><div class="eyebrow">Printable workbook</div><h3 style="margin:6px 0">All lectures as one PDF</h3><p>The same content in the same style, with note boxes, answer fields and tick boxes you can fill in any PDF reader, or write on by hand.</p><a class="btn p" id="wbdl" href="Pediatrics-1-Workbook.pdf" download>Download the workbook (PDF) ↓</a><p class="lbl" id="wbmsg" style="margin-top:10px"></p></div>
+  <div class="c pn" style="margin-top:24px"><div class="eyebrow">Printable PDFs</div><h3 style="margin:6px 0">Each lecture as a PDF</h3><p>The same content in the same style, with note boxes, answer fields and tick boxes you can fill in any PDF reader, or write on by hand.</p><div class="row" style="flex-wrap:wrap;gap:10px">{dls}</div><p class="lbl" id="wbmsg" style="margin-top:10px"></p></div>
   <script>
-  (function(){{var a=document.getElementById("wbdl"),m=document.getElementById("wbmsg"),dl=null;
+  (function(){{var m=document.getElementById("wbmsg"),dl=null;
   if(window.claude&&window.claude.use){{window.claude.use("downloads").then(function(d){{dl=d}}).catch(function(){{}})}}
-  a.addEventListener("click",function(e){{if(!window.claude)return;e.preventDefault();
+  document.querySelectorAll(".wbdl").forEach(function(a){{a.addEventListener("click",function(e){{if(!window.claude)return;e.preventDefault();
     if(!dl){{m.textContent="Preparing… tap again in a moment.";return}}
     m.textContent="Preparing the PDF…";
-    fetch(a.getAttribute("href")).then(function(r){{if(!r.ok)throw 0;return r.blob()}}).then(function(b){{return dl.save({{filename:"Pediatrics-1-Workbook.pdf",data:b}})}})
-    .then(function(){{m.textContent="Saved."}}).catch(function(err){{m.textContent=err&&err.code==="declined"?"Download cancelled.":"Could not save here. Open the site in a browser to download it."}})}});
+    fetch(a.getAttribute("href")).then(function(r){{if(!r.ok)throw 0;return r.blob()}}).then(function(b){{return dl.save({{filename:a.getAttribute("href").split("/").pop(),data:b}})}})
+    .then(function(){{m.textContent="Saved."}}).catch(function(err){{m.textContent=err&&err.code==="declined"?"Download cancelled.":"Could not save here. Open the site in a browser to download it."}})}})}});
   }})();
   </script>
 </main>
