@@ -136,3 +136,6 @@ tr:last-child td{border-bottom:0}
 
 .tb.key table{font-size:8.3pt}.tb.key td{padding:1.6mm 3mm}
 .ruled>.mk{left:0;top:0}
+
+.opener .art{position:absolute;z-index:1;left:20mm;bottom:26mm;width:170mm;height:auto}
+.opener .cv-in{padding-top:30mm}

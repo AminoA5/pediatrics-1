@@ -1,4 +1,5 @@
 import json, re, html, sys
+from cover_art import cover_art
 OUT = sys.argv[2]
 LS = json.load(open(sys.argv[1]))
 FID = [0]
@@ -118,7 +119,7 @@ def build(i, L):
     global body
     body = ""
     D = L["D"]; k = D["KEY"]
-    body += f'<section class="opener"><div class="sun"></div><div class="grid"></div><div class="cv-in"><div class="bignum">{i+1:02d}</div><div class="eyebrow">{esc(L["n"])} · Pediatrics 1</div><h1>{mk("H1", k)}{esc(L["t"])}</h1>{reg(k, L["t"])}<div class="by">Made by Amino</div></div></section>'
+    body += f'<section class="opener"><div class="sun"></div><div class="grid"></div><div class="cv-in"><div class="bignum">{i+1:02d}</div><div class="eyebrow">{esc(L["n"])} · Pediatrics 1</div><h1>{mk("H1", k)}{esc(L["t"])}</h1>{reg(k, L["t"])}<div class="by">Made by Amino</div></div>{cover_art(L["id"])}</section>'
     body += f'<section class="pg">{H(2, "About this lecture", k+"ab")}<div class="c pn"><div class="eyebrow">{esc(L["n"])} · Pediatrics 1</div><h3 style="margin:2mm 0 2mm">{esc(L["t"])}</h3><p>{esc(L["d"])}</p></div>'
     body += '<div class="c contents2"><div class="eyebrow">In this lecture</div><ol class="pearl">' + "".join(
         f"<li>{x}</li>" for x in ["Overview and pearls", f"Learn: {len(D['SEC'])} sections", "Diagrams", "Decision pathways", f"Journey: {len(D['JOURNEY'])} stations", f"Flashcards: {len(D['CARDS'])}", f"Quiz: {len(D['QZ'])} questions and answer key", "Notes pages"]) + "</ol></div>"
