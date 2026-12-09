@@ -55,7 +55,17 @@ lib = f'''<!DOCTYPE html>
   <h3>Choose a lecture</h3>
   <div class="lib-grid">{cards}</div>
   <p class="lbl">More lectures will be added here as they are uploaded.</p>
-  <div class="c pn" style="margin-top:24px"><div class="eyebrow">Printable workbook</div><h3 style="margin:6px 0">All lectures as one PDF</h3><p>The same content in the same style, with note boxes, answer fields and tick boxes you can fill in any PDF reader, or write on by hand.</p><a class="btn p" href="Pediatrics-1-Workbook.pdf" download>Download the workbook (PDF) ↓</a></div>
+  <div class="c pn" style="margin-top:24px"><div class="eyebrow">Printable workbook</div><h3 style="margin:6px 0">All lectures as one PDF</h3><p>The same content in the same style, with note boxes, answer fields and tick boxes you can fill in any PDF reader, or write on by hand.</p><a class="btn p" id="wbdl" href="Pediatrics-1-Workbook.pdf" download>Download the workbook (PDF) ↓</a><p class="lbl" id="wbmsg" style="margin-top:10px"></p></div>
+  <script>
+  (function(){{var a=document.getElementById("wbdl"),m=document.getElementById("wbmsg"),dl=null;
+  if(window.claude&&window.claude.use){{window.claude.use("downloads").then(function(d){{dl=d}}).catch(function(){{}})}}
+  a.addEventListener("click",function(e){{if(!window.claude)return;e.preventDefault();
+    if(!dl){{m.textContent="Preparing… tap again in a moment.";return}}
+    m.textContent="Preparing the PDF…";
+    fetch(a.getAttribute("href")).then(function(r){{if(!r.ok)throw 0;return r.blob()}}).then(function(b){{return dl.save({{filename:"Pediatrics-1-Workbook.pdf",data:b}})}})
+    .then(function(){{m.textContent="Saved."}}).catch(function(err){{m.textContent=err&&err.code==="declined"?"Download cancelled.":"Could not save here. Open the site in a browser to download it."}})}});
+  }})();
+  </script>
 </main>
 <footer class="ft"><span class="by">Made by Amino</span></footer>
 </body>
