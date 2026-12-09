@@ -55,6 +55,7 @@ lib = f'''<!DOCTYPE html>
   <h3>Choose a lecture</h3>
   <div class="lib-grid">{cards}</div>
   <p class="lbl">More lectures will be added here as they are uploaded.</p>
+  <div class="c pn" style="margin-top:24px"><div class="eyebrow">Printable workbook</div><h3 style="margin:6px 0">All lectures as one PDF</h3><p>The same content in the same style, with note boxes, answer fields and tick boxes you can fill in any PDF reader, or write on by hand.</p><a class="btn p" href="Pediatrics-1-Workbook.pdf" download>Download the workbook (PDF) ↓</a></div>
 </main>
 <footer class="ft"><span class="by">Made by Amino</span></footer>
 </body>
