@@ -113,25 +113,28 @@ main{max-width:900px;margin:0 auto;padding:10px 16px 60px}
 
 <script>
 const SL=[
-{t:"Introduction",n:"Slide 1",e:"👋",hook:"<b>Names → title → thank the supervisor.</b> Ahmed is Level 4 and goes first; Liqaa is Level 3. Supervisor: Dr Eman Taher Hamam.",
+{t:"Introduction",n:"Slide 1",e:"👋",hook:"<b>Names → title → thank the supervisor.</b> Ahmed (Level 4) greets and announces the title; Liqaa (Level 3) introduces herself and thanks the supervisor. Supervisor: Dr Eman Taher Hamam.",
 L:[
 ["A","Good morning, everyone. I’m {{Ahmed Amin Ahmed}}, a {{Level 4}} medical student at {{Delta University}}."],
 ["L","And I’m {{Liqaa Mostafa Yousife}}, a {{Level 3}} medical student."],
-["L","Today, we will present our research: {{Beyond Conventional Treatment of β-Thalassemia}}: {{Stem Cell Therapy}}, {{Genome Editing}}, and {{Nanomedicine}}."],
+["A","Today, we will present our research: {{Beyond Conventional Treatment of β-Thalassemia}}: {{Stem Cell Therapy}}, {{Genome Editing}}, and {{Nanomedicine}}."],
 ["L","We would also like to thank our supervisor, {{Dr Eman Taher Hamam}}, for her valuable guidance and support."]]},
 {t:"Understanding the Disease",n:"Slide 2",e:"🧬",hook:"<b>Two faces: anemia first, then iron toxicity.</b> HBB → less beta-globin → chain imbalance → ineffective erythropoiesis → anemia. Then transfusions + iron absorption → iron overload → heart, liver, endocrine.",
 L:[
 ["A","Beta-thalassemia results from {{HBB gene variants}} that reduce {{beta-globin}} production, causing {{chain imbalance}}, {{ineffective erythropoiesis}}, and {{chronic anemia}}."],
-["L","The anemia then drives {{lifelong transfusion}}, and transfusion brings a second problem. Repeated transfusions, plus increased {{iron absorption}}, lead to {{iron overload}}. Over time that iron damages the {{heart, the liver and the endocrine organs}}. So the disease has two faces: {{anemia first, then iron toxicity}}."]]},
+["L","The anemia then drives {{lifelong transfusion}}, and transfusion brings a second problem. Repeated transfusions, plus increased {{iron absorption}}, lead to {{iron overload}}."],
+["A","Over time that iron damages the {{heart, the liver and the endocrine organs}}."],
+["L","So the disease has two faces: {{anemia first, then iron toxicity}}."]]},
 {t:"Conventional Treatment",n:"Slide 3",e:"💉",hook:"<b>Works, but heavy.</b> Transfusions + lifelong chelation. Burden on patients, families, health systems. Need: durable transfusion independence via 3 routes: transplant, gene editing, nano.",
 L:[
 ["A","Current management relies mainly on regular {{blood transfusions}} and {{lifelong iron chelation therapy}}."],
-["L","This works, but it is heavy. Patients face frequent transfusion visits, and complications persist despite good care. The lifelong burden falls on {{patients, families and health systems}}. So the need is clear: {{durable transfusion independence}}, through {{transplantation, gene editing and nanomedicine}}."]]},
+["L","This works, but it is heavy. Patients face frequent transfusion visits, and complications persist despite good care."],
+["A","The lifelong burden falls on {{patients, families and health systems}}. So the need is clear: {{durable transfusion independence}}, through {{transplantation, gene editing and nanomedicine}}."]]},
 {t:"Objective and Methodology",n:"Slides 4–5",e:"🔍",hook:"<b>Three approaches (S-G-N):</b> Stem cells, Gene therapies, Nano. Method: structured narrative review, PubMed + Google Scholar, 4 study types. Narrative synthesis because the studies differed.",
 L:[
 ["A","Our objective was to critically compare three approaches: {{stem cell transplantation}}, {{gene-based therapies}}, and {{nanomedicine}}."],
 ["L","We conducted a {{structured narrative review}} using {{PubMed}} and {{Google Scholar}}, including {{clinical, observational, registry, and preclinical}} studies."],
-["L","We used {{narrative synthesis}} because the included studies differed in {{design and outcomes}}."]]},
+["A","We used {{narrative synthesis}} because the included studies differed in {{design and outcomes}}."]]},
 {t:"Stem Cell Transplantation",n:"Slides 6–7",e:"🦴",hook:"<b>Ladder: 1,493 → 88% → 81%.</b> Registry size, overall survival, event-free survival. Liqaa: risks = GVHD, graft failure, infections, conditioning toxicity (GGIC), plus donor availability.",
 L:[
 ["A","Allogeneic hematopoietic stem cell transplantation, or {{HSCT}}, is an {{established potentially curative}} treatment."],
@@ -147,11 +150,12 @@ L:[
 L:[
 ["A","Unlike gene addition, exa-cel uses {{CRISPR-Cas9}} to edit the {{BCL11A enhancer}}, increasing {{fetal hemoglobin}} production."],
 ["L","In its phase III study, {{32 out of 35}} evaluable patients achieved at least {{twelve consecutive months}} of transfusion independence."],
-["L","This represents a {{major clinical advance}}."]]},
+["A","This represents a {{major clinical advance}}."]]},
 {t:"CRISPR-Cas12a: Reni-cel",n:"Slide 10",e:"🧪",hook:"<b>Reni = Cas12a on the HBG1 + HBG2 promoters.</b> All 6 evaluable patients hit the endpoint, BUT small, stopped early, development ended. Needs more research.",
 L:[
 ["A","Reni-cel uses {{CRISPR-Cas12a}} to target the {{HBG1 and HBG2 promoters}}, also increasing fetal hemoglobin."],
-["L","Although all {{six}} evaluable patients achieved the study’s transfusion-independence endpoint, the study was {{small}} and {{stopped early}}. Its {{development has since ended}}, and further research would be needed before considering this approach for clinical use."]]},
+["L","Although all {{six}} evaluable patients achieved the study’s transfusion-independence endpoint, the study was {{small}} and {{stopped early}}."],
+["L","Its {{development has since ended}}, and further research would be needed before considering this approach for clinical use."]]},
 {t:"Safety",n:"Slide 11",e:"🛡️",hook:"<b>Not risk-free.</b> Transplant: GVHD. Gene therapy: intensive conditioning. Hidden risks: insertional mutagenesis (added gene), off-target editing (CRISPR), thin long-term data → keep following up.",
 L:[
 ["A","Despite their success, these therapies are {{not risk-free}}."],
@@ -173,7 +177,7 @@ L:[
 ["A","We are moving beyond supportive treatment toward therapies that can achieve {{transfusion independence}}."],
 ["A","However, achieving transfusion independence does {{not necessarily eliminate existing iron overload}} or every disease-related complication."],
 ["L","Our review highlights {{three major challenges}}."],
-["L","First, {{long-term safety}}, particularly after genetic modification."],
+["A","First, {{long-term safety}}, particularly after genetic modification."],
 ["L","Second, {{treatment costs}} and the need for {{specialized medical facilities}}."],
 ["L","And third, the difference between {{promising experimental results}} and {{proven clinical benefits}}."],
 ["L","Nanomedicine is particularly promising, but it still requires {{extensive clinical validation}}."],
