@@ -57,7 +57,7 @@ h3.sec{font-size:18pt;margin:0 0 4mm;background:#8e6bff;color:#fff;display:inlin
 
 <div><h3 class="sec">🗺️ 1 · Map &amp; memory hooks</h3>
 ${SL.map(s=>`<div class="slide">${head(s)}<div class="hook" style="margin:0">💡 ${s.hook}</div></div>`).join('')}
-<div class="slide"><h2><span class="t">🎬 Whole talk in one breath</span></h2><div class="hook" style="margin:0"><b>Disease</b> (gene → anemia → iron) ➜ <b>old care</b> (transfuse + chelate) ➜ <b>method</b> ➜ <b>HSCT</b> (1,493 · 88 · 81) ➜ <b>beti-cel</b> (adds gene, 37/41) ➜ <b>exa-cel</b> (edits BCL11A, 32/35) ➜ <b>reni-cel</b> (6, stopped) ➜ <b>safety</b> ➜ <b>nano</b> (preclinical) ➜ <b>compare</b> (4 levels) ➜ <b>conclusion</b> (Safety · Cost · Proof) ➜ <b>safe, affordable, durable, accessible</b>.</div></div></div>
+<div class="slide"><h2><span class="t">🎬 Whole talk in one breath</span></h2><div class="hook" style="margin:0"><b>Disease</b> (gene → anemia → iron) ➜ <b>old care</b> (transfuse + chelate) ➜ <b>method</b> ➜ <b>HSCT</b> (88 → 91 → 92.3 → above 96) ➜ <b>beti-cel</b> (adds gene, 37/41) ➜ <b>exa-cel</b> (edits BCL11A, 32/35) ➜ <b>reni-cel</b> (6, stopped) ➜ <b>safety</b> ➜ <b>nano</b> (preclinical) ➜ <b>compare</b> (4 levels) ➜ <b>conclusion</b> (Safety · Cost · Proof) ➜ <b>safe, affordable, durable, accessible</b>.</div></div></div>
 
 <div class="sec-wrap"><h3 class="sec">📖 2 · Full script</h3>
 ${SL.map(s=>`<div class="slide">${head(s)}${lines(s,bold)}</div>`).join('')}</div>
