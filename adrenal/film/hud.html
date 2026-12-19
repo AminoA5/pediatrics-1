@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الغدة الكظرية · كوشنج</title>
+<!-- The adrenal film: the push-up HUD re-pointed at a cortex that swells. The gland fills the frame, the interface sits on it as
+     thin glass: chapter kicker, title and text at the top right, six chapter pills and one control bar (the swelling slider
+     and the cortex thickness read off the clip) at the bottom. Every value comes from data.js (build_film.py).
+     window.seek(t) draws frame t. -->
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(CAIRO/@fontsource/cairo/files/cairo-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:600;src:url(CAIRO/@fontsource/cairo/files/cairo-arabic-600-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(CAIRO/@fontsource/cairo/files/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(FONTS/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(FONTS/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+:root{--cream:#f1e9da;--ink:#e7e9ea;--dim:#9aa1a6;--or:#ff8a3d;--yel:#ffd23f;--cyan:#38d6ff;--pink:#ff5c8d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:#000;overflow:hidden;color:var(--ink);font-family:Cairo,sans-serif}
+.abs{position:absolute}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#fx,#cur{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.fade-t{position:absolute;left:0;top:0;width:1080px;height:270px;background:linear-gradient(rgba(6,7,8,.9),rgba(6,7,8,.55) 58%,rgba(6,7,8,0))}
+.fade-b{position:absolute;left:0;top:1040px;width:1080px;height:310px;background:linear-gradient(rgba(6,7,8,0),rgba(6,7,8,.72) 38%,rgba(6,7,8,.92))}
+.glass{position:absolute;background:rgba(12,14,16,.74);border:1px solid rgba(255,255,255,.09);border-radius:16px;backdrop-filter:blur(16px)}
+.cap{font:700 11px Mono;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase}
+.capa{font:600 13px Cairo;color:var(--dim)}
+.pill{position:absolute;top:1164px;width:166px;height:40px;border-radius:20px;display:flex;align-items:center;gap:8px;padding:0 14px;font:600 14px Cairo;color:#c3c8cc;
+      background:rgba(12,14,16,.64);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);overflow:hidden}
+.pill .n{font:700 11px Mono;color:#6b7277}
+.pill.on{background:rgba(255,138,61,.2);border-color:rgba(255,138,61,.78);color:var(--cream)}
+.pill.on .n{color:var(--or)}
+.pill.hov{background:rgba(255,255,255,.13)}
+.pill i{position:absolute;right:0;bottom:0;height:2px;background:var(--or)}
+.lab{position:absolute;height:32px;padding:0 12px;display:flex;align-items:center;font:600 16px Cairo;color:#fff;white-space:nowrap;
+     background:rgba(12,14,16,.8);border:1px solid rgba(255,210,63,.55);border-radius:9px;backdrop-filter:blur(8px)}
+.node{position:absolute;width:300px;height:140px;padding:14px 18px;background:rgba(12,14,16,.8);border:1px solid rgba(255,255,255,.12);border-radius:16px;backdrop-filter:blur(14px)}
+.node b{display:block;font:700 22px Cairo;color:var(--cream)}
+.node span{display:block;font:400 12px Mono;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase;margin-top:2px}
+.node em{position:absolute;left:18px;bottom:14px;font:700 17px Mono;font-style:normal;color:#141414;background:var(--or);border-radius:8px;padding:3px 10px}
+.met{font:700 28px Mono;color:#fff;direction:ltr;text-align:right}
+.irow{display:flex;justify-content:space-between;font:600 14px Cairo;color:var(--dim);margin-top:7px}
+.irow b{font:700 15px Mono;color:var(--cream)}
+</style>
+</head>
+<body>
+<img id="bg">
+<div class="fade-t"></div>
+<div class="fade-b"></div>
+<canvas id="fx" width="1080" height="1350"></canvas>
+
+<!-- title, text and chips -->
+<div class="abs" id="ck" style="right:30px;top:20px;font:700 14px Cairo;letter-spacing:.3px;color:var(--or)"></div>
+<div class="abs" id="ct" style="right:30px;top:42px;width:760px;font:700 39px/1.15 Cairo;color:var(--cream);text-align:right"></div>
+<div class="abs" id="cx" style="right:30px;top:100px;width:740px;font:400 17px/1.55 Cairo;color:#d3d7da;text-align:right"></div>
+<div class="abs" style="left:26px;top:22px;display:flex;gap:8px;align-items:center;direction:ltr">
+  <span style="font:600 12px Mono;color:#fff;background:rgba(12,14,16,.7);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:7px 12px"><span style="color:#ff4f4f">●</span> <span id="live">LIVE 00.0 s</span></span>
+  <span id="hchip" style="font:700 13px Mono;color:#141414;background:var(--or);border-radius:16px;padding:7px 12px">×1.00</span>
+</div>
+<div class="abs" style="left:26px;top:66px;direction:ltr;font:400 10.5px Mono;letter-spacing:1.5px;color:#a3aab0;text-transform:uppercase">OPENCV · LUCAS-KANADE · DIS FLOW · <span id="m3">ZOOM 1.00×</span></div>
+<div class="abs capa" style="left:26px;top:86px;direction:rtl;color:#8c949a">الأرقام مقاسة من الصورة · المعلومات الطبية من الكتاب</div>
+
+<div id="pills"></div>
+
+<!-- HPA diagram, chapter 3 -->
+<div class="node" id="n1" style="left:758px;top:790px;opacity:0"><b>تحت المهاد</b><span>Hypothalamus</span><em>CRH</em></div>
+<div class="node" id="n2" style="left:390px;top:790px;opacity:0"><b>النخامية الأمامية</b><span>Anterior pituitary</span><em>ACTH</em></div>
+<div class="node" id="n3" style="left:22px;top:790px;opacity:0"><b>القشرة الكظرية</b><span>Adrenal cortex</span><em>كورتيزول</em></div>
+<div class="abs" id="fbt" style="left:290px;width:500px;top:1006px;text-align:center;font:700 16px Cairo;color:var(--cyan);opacity:0">تغذية راجعة سلبية (−): الكورتيزول يكبح الاثنين</div>
+
+<!-- measurements panel, chapters 4 and 5 -->
+<div class="glass" id="mp" style="left:22px;top:1082px;width:1036px;height:70px;opacity:0">
+  <div class="abs" style="right:22px;top:10px;text-align:right"><div class="capa">سمك القشرة</div><div class="met" id="mv1" style="color:var(--or)">×1.00</div></div>
+  <div class="abs" style="right:270px;top:10px;text-align:right"><div class="capa">مساحة القشرة (محلياً)</div><div class="met" id="mv2" style="color:var(--yel)">×1.00</div></div>
+  <div class="abs" style="right:540px;top:10px;text-align:right"><div class="capa">الكلية</div><div class="met" id="mv3">×1.00</div></div>
+  <div class="abs" style="right:700px;top:10px;text-align:right"><div class="capa">الدهن</div><div class="met" id="mv4">×1.00</div></div>
+  <canvas id="lg" class="abs" width="230" height="50" style="left:4px;top:-46px;opacity:0"></canvas>
+</div>
+
+<!-- the control bar -->
+<div class="glass" style="left:22px;top:1222px;width:1036px;height:108px">
+  <div class="abs" style="right:22px;top:26px;width:56px;height:56px;border-radius:28px;background:var(--or);display:flex;align-items:center;justify-content:center"><canvas id="pi" width="22" height="22"></canvas></div>
+  <div class="abs" style="right:94px;top:22px;font:700 17px Cairo;color:var(--cream)">الغدة الكظرية</div>
+  <div class="abs" id="pst" style="right:94px;top:50px;font:600 13px Cairo;color:var(--or)">يعمل</div>
+  <canvas id="sl" class="abs" width="480" height="64" style="left:256px;top:22px"></canvas>
+  <div class="abs capa" style="left:36px;top:20px;direction:rtl">سمك القشرة</div>
+  <div class="abs" id="sv" style="left:36px;top:40px;font:700 38px/1.1 Mono;color:#fff;direction:ltr">×1.00</div>
+</div>
+
+<!-- the inspector, a callout beside what was clicked -->
+<div class="glass" id="insp" style="width:300px;padding:14px 18px 16px;opacity:0">
+  <div style="display:flex;justify-content:space-between"><span class="cap" style="color:var(--or)">selected</span><span class="capa">المفتش</span></div>
+  <div id="iname" style="font:700 22px/1.25 Cairo;color:var(--cream);margin-top:6px;text-align:right"></div>
+  <div id="ifact" style="font:400 14px/1.55 Cairo;color:#c3c8cc;margin-top:5px;text-align:right"></div>
+  <div id="irows"></div>
+</div>
+<div id="labs"></div>
+<canvas id="cur" width="1080" height="1350"></canvas>
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+window.DURATION = D.duration;
+window.FPS = D.fps;
+const $ = (id) => document.getElementById(id);
+const fx = $('fx').getContext('2d'), cu = $('cur').getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const C = {yel: '#ffd23f', cyan: '#38d6ff', pink: '#ff5c8d', or: '#ff8a3d', cream: '#f1e9da'};
+const F = (t) => D.frames[Math.max(0, Math.min(D.frames.length - 1, Math.round(t * D.fps)))];
+const PILL = (i) => 1058 - 166 - i * 174;
+$('pills').innerHTML = D.pills.map((name, i) => `<div class="pill" id="p${i}" style="left:${PILL(i)}px"><span class="n">0${i}</span>${name}<i id="pp${i}"></i></div>`).join('');
+// the labels' boxes
+const LABS = [];
+D.chapters.forEach((c, ci) => c.labels.forEach((l, li) => {
+  const el = document.createElement('div'); el.className = 'lab'; el.textContent = l.text; el.style.opacity = 0; $('labs').appendChild(el);
+  LABS.push({ci, l, el});
+}));
+const CARD = {
+  fasc: ['الطبقة الحزمية (Zona fasciculata)', 'الأسمك في القشرة. تفرز الكورتيزول بتحفيز من ACTH. (من الكتاب)',
+    (f) => [['سمك القشرة هنا (مقاس)', `×${f.th2.toFixed(2)}`], ['تحفيزها', 'ACTH']]],
+  hyper: ['تضخم القشرة (Hyperplasia)', 'ACTH زائد يكبّر القشرة في الغدتين، والنخاع ما بيتأثرش. (من الكتاب)',
+    (f) => [['سمك القشرة (مقاس)', `×${f.ratio.toFixed(2)}`], ['مساحة القشرة (مقاسة)', `×${f.area.toFixed(2)}`], ['الكلية (مقاسة)', `×${f.jk.toFixed(2)}`]]],
+};
+function slider(f, down) {
+  const c = $('sl'), g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+  const ox = 12, w = D.slider.x1 - D.slider.x0, y = 34;
+  g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.roundRect(ox, y - 3, w, 6, 3); g.fill();
+  g.fillStyle = C.or; g.beginPath(); g.roundRect(ox + w * (1 - f.S), y - 3, w * f.S, 6, 3); g.fill();
+  g.font = '600 12px Cairo'; g.fillStyle = '#8a9298'; g.textAlign = 'right'; g.fillText('طبيعية', ox + w, y + 28); g.textAlign = 'left'; g.fillText('تضخم كامل', ox, y + 28);
+  g.textAlign = 'center'; g.font = '700 14px Mono'; g.fillStyle = C.cream; g.fillText(`${Math.round(f.S * 100)}%`, ox + w * (1 - f.S), y - 16);
+  const hx = ox + w * (1 - f.S);
+  if (down) { g.fillStyle = 'rgba(255,138,61,.28)'; g.beginPath(); g.arc(hx, y, 17, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(hx, y, down ? 11 : 10, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = C.or; g.lineWidth = 3; g.stroke();
+}
+function playIcon() {
+  const g = $('pi').getContext('2d'); g.clearRect(0, 0, 22, 22); g.fillStyle = '#141414'; g.fillRect(5, 3, 4, 16); g.fillRect(13, 3, 4, 16);
+}
+function legend() {
+  const g = $('lg').getContext('2d'); g.clearRect(0, 0, 230, 50);
+  const gr = g.createLinearGradient(0, 0, 230, 0);
+  ['#000004', '#420a68', '#932667', '#dd513a', '#fca50a', '#fcffa4'].forEach((c, i) => gr.addColorStop(i / 5, c));
+  g.fillStyle = gr; g.fillRect(0, 6, 230, 14);
+  g.font = '700 12px Mono'; g.fillStyle = '#c3c8cc'; g.textAlign = 'left'; g.fillText('×1.0', 0, 40); g.textAlign = 'center'; g.fillText('×1.4', 115, 40); g.textAlign = 'right'; g.fillText('×1.8', 230, 40);
+}
+playIcon(); legend();
+function arrow(g, x0, y0, x1, y1, col, w = 3) {
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+  const a = Math.atan2(y1 - y0, x1 - x0);
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 14 * Math.cos(a - .4), y1 - 14 * Math.sin(a - .4)); g.lineTo(x1 - 14 * Math.cos(a + .4), y1 - 14 * Math.sin(a + .4)); g.fill();
+}
+function drawLabelLine(a, bx, by, p) {
+  fx.strokeStyle = 'rgba(255,210,63,.9)'; fx.lineWidth = 1.6;
+  fx.beginPath(); fx.moveTo(a[0], a[1]); fx.lineTo(a[0] + (bx - a[0]) * p, a[1] + (by - a[1]) * p); fx.stroke();
+  fx.fillStyle = C.yel; fx.beginPath(); fx.arc(a[0], a[1], 5, 0, 7); fx.fill();
+  fx.strokeStyle = 'rgba(255,210,63,.4)'; fx.lineWidth = 1.5; fx.beginPath(); fx.arc(a[0], a[1], 9 + 2 * Math.sin(a[0]), 0, 7); fx.stroke();
+}
+
+window.seek = function (t) {
+  const f = F(t);
+  const ci = f.chap, ch = D.chapters[ci];
+  $('bg').src = f.bg;
+  fx.clearRect(0, 0, 1080, 1350); cu.clearRect(0, 0, 1080, 1350);
+  // text
+  $('ck').textContent = ch.kick; $('ct').textContent = ch.title; $('cx').textContent = ch.text;
+  const age = t - ch.t0, tin = ease(age / 0.5);
+  for (const id of ['ck', 'ct', 'cx']) { $(id).style.opacity = tin; $(id).style.transform = `translateY(${(1 - tin) * 8}px)`; }
+  $('live').textContent = `LIVE ${t.toFixed(1).padStart(4, '0')} s`;
+  $('hchip').textContent = `×${f.ratio.toFixed(2)}`;
+  $('m3').textContent = `ZOOM ${f.zoom.toFixed(2)}×`;
+  // pills
+  const cur = f.cur;
+  D.pills.forEach((_, i) => {
+    const el = $('p' + i); el.className = 'pill' + (i === ci ? ' on' : '');
+    if (cur && cur[2] > 0.1 && cur[1] > 1160 && cur[1] < 1210 && cur[0] > PILL(i) && cur[0] < PILL(i) + 166 && i !== ci) el.className = 'pill hov';
+    $('pp' + i).style.width = i === ci ? `${100 * clamp((t - ch.t0) / (ch.t1 - ch.t0))}%` : '0%';
+  });
+  // control bar
+  $('sv').textContent = `×${f.ratio.toFixed(2)}`;
+  const sdown = cur && cur[3] && cur[1] > 1240 && cur[1] < 1310;
+  slider(f, !!sdown);
+  $('pst').textContent = ci === 4 && f.S > 0.02 && f.S < 0.99 ? 'يتضخم' : 'يعمل';
+  // measurement panel
+  const mp = ci >= 4 ? 1 : 0; $('mp').style.opacity = mp * ease((t - D.chapters[4].t0) / 0.6);
+  $('mv1').textContent = `×${f.ratio.toFixed(2)}`; $('mv2').textContent = `×${f.area.toFixed(2)}`;
+  $('mv3').textContent = `×${f.jk.toFixed(2)}`; $('mv4').textContent = `×${f.jf.toFixed(2)}`;
+  $('lg').style.opacity = ci === 5 ? 1 : 0;
+  // labels
+  const A = f.anchors;
+  for (const L of LABS) {
+    const on = L.ci === ci, a = A[L.l.key];
+    const e = t - (ch.t0 + L.l.delay);
+    if (!on || !a || e < 0) { L.el.style.opacity = 0; continue; }
+    const w = L.el.offsetWidth, type = clamp((e - 0.3) / 0.9);
+    const bx = L.l.dx < 0 ? a[0] + L.l.dx : a[0] + L.l.dx, by = a[1] + L.l.dy;
+    const left = L.l.dx < 0 ? bx - w : bx;
+    L.el.style.left = left + 'px'; L.el.style.top = (by - 16) + 'px';
+    L.el.style.opacity = ease(e / 0.3) * (1 - ease((t - (ch.t1 - 0.4)) / 0.4));
+    L.el.style.clipPath = `inset(0 0 0 ${(1 - type) * 100}%)`;
+    fx.globalAlpha = parseFloat(L.el.style.opacity);
+    drawLabelLine(a, bx, by, ease(e / 0.5));
+    fx.globalAlpha = 1;
+  }
+  // inspector
+  let ins = null;
+  for (const I of D.inspect) if (t >= I.t0 && t <= I.t1) ins = I;
+  const ip = $('insp');
+  if (ins && A[ins.key]) {
+    const a = A[ins.key], c = CARD[ins.card];
+    const o = ease((t - ins.t0) / 0.25) * (1 - ease((t - (ins.t1 - 0.25)) / 0.25));
+    $('iname').textContent = c[0]; $('ifact').textContent = c[1];
+    $('irows').innerHTML = c[2](f).map(([k, v]) => `<div class="irow"><b>${v}</b><span>${k}</span></div>`).join('');
+    const w = 300, h = ip.offsetHeight;
+    const left = a[0] > 600 ? a[0] - w - 70 : a[0] + 70, top = clamp(a[1] - h / 2, 280, 1010 - h);
+    ip.style.left = left + 'px'; ip.style.top = top + 'px'; ip.style.opacity = o;
+    fx.globalAlpha = o; fx.strokeStyle = 'rgba(255,138,61,.9)'; fx.lineWidth = 2;
+    fx.beginPath(); fx.moveTo(a[0], a[1]); fx.lineTo(left + (a[0] > 600 ? w : 0), top + h / 2); fx.stroke();
+    fx.fillStyle = C.or; fx.beginPath(); fx.arc(a[0], a[1], 7, 0, 7); fx.fill(); fx.globalAlpha = 1;
+  } else ip.style.opacity = 0;
+  // HPA diagram (chapter 3)
+  const h0 = D.chapters[3].t0, hv = ci === 3 ? 1 : 0;
+  const nodeT = [h0 + 0.5, h0 + 1.4, h0 + 2.4];
+  ['n1', 'n2', 'n3'].forEach((id, i) => { $(id).style.opacity = hv * ease((t - nodeT[i]) / 0.4) * (1 - ease((t - (ch.t1 - 0.4)) / 0.4)); });
+  if (hv) {
+    const fade = 1 - ease((t - (ch.t1 - 0.4)) / 0.4);
+    fx.globalAlpha = fade;
+    let p = ease((t - (h0 + 0.9)) / 0.7); if (p > 0) arrow(fx, 740, 860, 740 + (-48 - 0) * p, 860, C.or);   // node1 -> node2
+    p = ease((t - (h0 + 1.9)) / 0.7); if (p > 0) arrow(fx, 372, 860, 372 + (-48) * p, 860, C.or);          // node2 -> node3
+    p = ease((t - (h0 + 2.9)) / 0.9);
+    const g3 = A.z2;
+    if (p > 0 && g3) { arrow(fx, 172, 788, 172 + (g3[0] - 172) * p, 788 + (g3[1] + 60 - 788) * p, C.yel, 2.5); }
+    p = ease((t - (h0 + 3.7)) / 1.0);
+    if (p > 0) {
+      fx.strokeStyle = C.cyan; fx.fillStyle = C.cyan; fx.lineWidth = 3; fx.setLineDash([9, 7]);
+      fx.beginPath(); fx.moveTo(172, 932); fx.lineTo(172, 990); fx.lineTo(172 + (908 - 172) * p, 990); fx.stroke();
+      fx.setLineDash([]);
+      if (p > 0.55) { const q = ease((p - 0.55) / 0.45); fx.beginPath(); fx.moveTo(540, 990); fx.lineTo(540, 990 - 58 * q); fx.stroke(); if (q > .9) arrow(fx, 540, 940, 540, 934, C.cyan); }
+      if (p > 0.97) arrow(fx, 908, 944, 908, 934, C.cyan);
+      $('fbt').style.opacity = ease((p - 0.4) / 0.4) * fade;
+    } else $('fbt').style.opacity = 0;
+    fx.globalAlpha = 1;
+  } else $('fbt').style.opacity = 0;
+  // divider (chapter 5)
+  if (f.div !== null && ci === 5) {
+    const x = f.div * 1080;
+    fx.strokeStyle = 'rgba(255,255,255,.9)'; fx.lineWidth = 2; fx.beginPath(); fx.moveTo(x, 250); fx.lineTo(x, 1070); fx.stroke();
+    fx.fillStyle = '#fff'; fx.beginPath(); fx.arc(x, 700, 20, 0, 7); fx.fill();
+    fx.fillStyle = '#141414'; fx.beginPath(); fx.moveTo(x - 4, 692); fx.lineTo(x - 10, 700); fx.lineTo(x - 4, 708); fx.fill(); fx.beginPath(); fx.moveTo(x + 4, 692); fx.lineTo(x + 10, 700); fx.lineTo(x + 4, 708); fx.fill();
+  }
+  // cursor
+  if (cur && cur[2] > 0.01) {
+    const [x, y, v, down] = cur;
+    for (const [p0, p1] of D.press) {
+      const d = t - p0;
+      if (d >= 0 && d < 0.45) { cu.strokeStyle = `rgba(255,255,255,${0.6 * (1 - d / 0.45) * v})`; cu.lineWidth = 3; cu.beginPath(); cu.arc(x, y, 8 + 34 * (d / 0.45), 0, 7); cu.stroke(); }
+    }
+    cu.globalAlpha = v; cu.save(); cu.translate(x, y); if (down) cu.scale(.88, .88);
+    cu.beginPath(); cu.moveTo(0, 0); cu.lineTo(0, 24); cu.lineTo(6, 18); cu.lineTo(11, 29); cu.lineTo(15, 27); cu.lineTo(10, 17); cu.lineTo(18, 17); cu.closePath();
+    cu.fillStyle = '#fff'; cu.fill(); cu.strokeStyle = '#111'; cu.lineWidth = 1.6; cu.stroke(); cu.restore(); cu.globalAlpha = 1;
+  }
+};
+document.fonts.ready.then(() => window.seek(0));
+</script>
+</body>
+</html>
